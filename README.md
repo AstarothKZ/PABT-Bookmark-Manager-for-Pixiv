@@ -2,9 +2,9 @@
   <img src="images/pabt.png" width="82" height="82" alt="">
 </p>
 <h1 align="center">PABT — Bookmark Manager for Pixiv</h1>
-<p align="center">Search your collection offline, edit bookmark tags in batches and pick up where you left off.</p>
+<p align="center">Search thousands of bookmarks offline, edit tags across pages and resume interrupted batches.</p>
 <p align="center">
-  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">Download PABT 1.0.0</a></b> ·
+  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">Download PABT 1.0.0 (ZIP)</a></b> ·
   <a href="#installation">Installation</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#documentation">Documentation</a>
@@ -16,57 +16,86 @@
   <a href="docs/zh/GUIDE.md">简体中文</a>
 </p>
 
-![PABT gallery with work types, visibility filters, translated tags and a grid of public bookmarks](images/gallery.png)
+![PABT gallery showing search, translated tags, filters and a grid of public bookmarks](images/gallery.png)
 
-## What you can do
+PABT is a desktop extension for **Microsoft Edge, Google Chrome and Opera**. It keeps a searchable copy of your Pixiv bookmarks in your browser profile. Artwork and novels have separate collections, each with public and private bookmarks.
 
-**Find a work you saved years ago.** Combine tags, exclude creators, or filter by date, size and visibility. Switch between artwork and novels. After syncing, you can search your local list even when you're offline.
-
-**Organize a large collection in batches.** Start with bookmarks that have no personal tags. Select matching works across pages and review the planned changes before sending them to Pixiv. Pause a long task, check its history and resume the remaining items.
-
-**Keep track of changes.** Compare sync results, look up the last known details of unavailable works and back up each collection. The local trash lets you set bookmarks aside while keeping them on Pixiv.
-
-**Read and save your favorites.** Browse manga pages, play Ugoira animations and read novels. Save images, text or a ZIP archive. Local novel translation depends on browser and language support.
+Looking for a sunset you saved years ago? Combine tags and narrow the results by artist or date. Organizing a collection with thousands of untagged works? Start with **Without my tags**, select matches across pages and review the changes before sending them to Pixiv.
 
 ## Installation
 
-PABT is a browser extension for desktop Edge, Chrome and Opera. It is free for personal, non-commercial use.
+1. Read the [license](docs/en/LICENSE.md) and [privacy policy](docs/en/PRIVACY.md). PABT is free for personal, non-commercial use.
+2. Download **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)** and extract it to a permanent folder. GitHub’s automatic **Source code** archives contain the documentation and screenshots.
+3. Open `edge://extensions`, `chrome://extensions` or `opera://extensions`. Enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`.
+4. Sign in to Pixiv in the same browser profile. Open PABT, check the profile ID and choose **Load bookmarks**. Load novels separately using the book icon.
 
-1. Read the [license](docs/en/LICENSE.md) and [privacy policy](docs/en/PRIVACY.md). Download **PABT-1.0.0-release.zip** from [Releases](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases). The automatic **Source code** archives contain this documentation.
-2. Extract the ZIP to a permanent folder. Locate **manifest.json** inside it.
-3. Open `edge://extensions`, `chrome://extensions` or `opera://extensions`. Enable **Developer mode**, choose **Load unpacked** and select the folder containing the manifest.
-4. Sign in to Pixiv in the same browser profile. Open PABT, check your profile ID and choose **Load bookmarks**. Load artwork and novels separately.
-
-For updates, save a backup of each collection under **Settings → Data**, finish or pause tasks and close PABT tabs. Replace the extension files in the original folder and reload the extension. Keep your browser profile and extension ID.
-
-> **Before a bulk edit**  
-> Check the selection across all pages, including works hidden by filters. Keep PABT open and stay signed in to the same account. Undo is limited to verified tag edits. Global renames, visibility changes and permanent removals cannot be undone.
+English is the default. To switch languages, open **Settings → General → Interface language**.
 
 ## Screenshots
 
-These examples use a small collection of public bookmarks.
+The examples below use a small collection of public bookmarks. Click any screenshot to see the details.
 
-| Search by multiple tags | Filter by personal tags |
+### Find a work again
+
+Combine work tags with **All tags** or **Any tag**. Exclude unwanted results with the minus button. Search for creators by name or ID, or click a creator’s name on a card to see their other bookmarked works.
+
+| Combine work tags | Browse several creators |
 | --- | --- |
-| [![Combining two tags to find five works](images/tag-search.png)](images/tag-search.png) | [![Using the My tags filter to narrow the gallery](images/filters.png)](images/filters.png) |
+| [![Five works matching a pair of tags](images/tag-search.png)](images/tag-search.png) | [![Gallery filtered by three selected creators](images/creators.png)](images/creators.png) |
 
-<details>
-<summary><b>Manage bookmark tags</b></summary>
+Use your own bookmark tags independently of the tags on the work. Filter by visibility, publication date, work type, dimensions or Pixiv’s AI label. For a landscape wallpaper, try a minimum width of **1920** and height of **1080**. For novels, filter by character count.
 
-Review the tags you use, create a new tag or rename one across a collection.
+| Filter by personal tags | Include or exclude AI-generated works |
+| --- | --- |
+| [![My tags panel with counts for Manga and AI](images/filters.png)](images/filters.png) | [![The AI-generated filter showing three matching works](images/ai-filter.png)](images/ai-filter.png) |
 
-![Bookmark tags with usage counts and a button to create a tag](images/my-tags.png)
+### Edit tags in batches
 
-</details>
+Select a page, individual works or all matching bookmarks. Open **Edit tags** and choose **Add** or **Remove**. The preview shows how many bookmarks will change, which ones will be skipped and how many requests PABT expects to send. In this example, four public bookmarks will receive the `Manga` tag.
 
-<details>
-<summary><b>Review files before downloading</b></summary>
+[![Preview of a batch edit adding Manga to four bookmarks, with public and private counts and an estimated duration](images/bulk-edit.png)](images/bulk-edit.png)
 
-Check the destination, filenames and number of selected works before saving.
+> [!IMPORTANT]
+> Selections persist when you change filters. Review hidden selections and other pages before confirming a bulk edit. Keep the PABT tab open and stay signed in to the same Pixiv account while a task runs.
 
-![Download dialog showing eight selected works and the browser download folder](images/download.png)
+**History** records completed and skipped items. If the connection drops, verify the last submission before resuming the remaining queue. You can undo verified tag additions and removals when the bookmark data still matches. Global renames, visibility changes and permanent removals cannot be undone.
 
-</details>
+| Manage personal tags | Check a completed batch |
+| --- | --- |
+| [![Bookmark tag manager with usage counts and a Create a tag button](images/my-tags.png)](images/my-tags.png) | [![History showing three verified tag additions and the undo option](images/history.png)](images/history.png) |
+
+### View artwork and read novels
+
+Open a cover to view a work alongside its tags and creator details. Use **← →** to switch works, **↑ ↓** to turn manga pages and **Esc** to return to the gallery. Play Ugoira animations in the viewer or preview them on hover.
+
+The novel reader loads text on demand. On supported browsers, you can translate a novel locally, switch back to the original and enable automatic translation for the next one. Availability depends on the language pair.
+
+| Artwork viewer | Novel reader with on-device translation |
+| --- | --- |
+| [![Illustration beside its resolution, creator, public tags and bookmark controls](images/viewer.png)](images/viewer.png) | [![Novel reader displaying an English translation with controls for the Japanese original](images/novels.png)](images/novels.png) |
+
+### Set works aside or save copies
+
+**Trash** hides a bookmark locally while keeping it on Pixiv. Restore it at any time or choose **Remove permanently** to delete the bookmark and its personal tags on Pixiv.
+
+**Downloads** can save original images, manga pages, novel text as TXT and animations as WebM or ZIP with JSON. Bundle several works in one ZIP or organize them into folders by creator. Download history lets you resume an interrupted queue or skip previously saved files.
+
+| Restore items from local trash | Review a download queue |
+| --- | --- |
+| [![Three bookmarks in the local trash with restore and permanent removal controls](images/trash.png)](images/trash.png) | [![Download preview listing eight selected works and their destination](images/download.png)](images/download.png) |
+
+## Sync and backups
+
+| When you want to… | Use |
+| --- | --- |
+| Pick up newly saved works | **Quick refresh** |
+| Find edits or removals among older bookmarks | **Full sync**, then **Settings → Data → Changes** |
+| Look up the last known details of an unavailable work | **Settings → Data → Work archive** |
+| Move a collection to another browser profile | **Settings → Data → Save backup** in the old profile, then **Open backup** in the new one |
+
+A restored collection is read-only until a full sync. Backups exclude original media, folder permissions and unfinished queues. Signing out of Pixiv leaves your local copy in place. Keep your browser profile and exported files private.
+
+**Updating PABT** — Back up each collection, finish or pause active tasks and close PABT tabs. Replace the extension files in the original folder and reload the extension in the same browser profile. Uninstalling can erase local history and queues.
 
 ## Documentation
 
@@ -77,7 +106,7 @@ Check the destination, filenames and number of selected works before saving.
 | 日本語 | [使い方ガイド](docs/ja/GUIDE.md) | [プライバシーポリシー](docs/ja/PRIVACY.md) | [使用許諾契約](docs/ja/LICENSE.md) |
 | 简体中文 | [使用指南](docs/zh/GUIDE.md) | [隐私政策](docs/zh/PRIVACY.md) | [许可协议](docs/zh/LICENSE.md) |
 
-Offline copies are available under **Settings → About**. Signing out of Pixiv leaves your local collection in the browser profile. Keep backups private.
+Open **Settings → About** for offline copies of these documents. **Settings → Help** includes searchable instructions for individual tools.
 
 ## Support
 
