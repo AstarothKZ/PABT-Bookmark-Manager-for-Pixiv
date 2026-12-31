@@ -2,26 +2,37 @@
   <img src="images/pabt.png" width="82" height="82" alt="">
 </p>
 <h1 align="center">PABT — Bookmark Manager for Pixiv</h1>
-<p align="center">Search thousands of bookmarks offline, edit tags across pages and resume interrupted batches.</p>
+<p align="center">
+  <b>English</b> ·
+  <a href="docs/ru/README.md">Русский</a> ·
+  <a href="docs/ja/README.md">日本語</a> ·
+  <a href="docs/zh/README.md">简体中文</a>
+</p>
+<p align="center">Search thousands of Pixiv bookmarks offline, edit tags across pages and resume interrupted batches.</p>
 <p align="center">
   <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">Download PABT 1.0.0 (ZIP)</a></b> ·
-  <a href="#features">Features</a> ·
   <a href="#installation">Installation</a> ·
+  <a href="#features">Features</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#documentation">Documentation</a>
 </p>
-<p align="center">
-  <a href="docs/en/GUIDE.md">English</a> ·
-  <a href="docs/ru/GUIDE.md">Русский</a> ·
-  <a href="docs/ja/GUIDE.md">日本語</a> ·
-  <a href="docs/zh/GUIDE.md">简体中文</a>
-</p>
+
+## Installation
+
+Desktop extension for **Microsoft Edge, Google Chrome and Opera**. Free for personal, non-commercial use under the [license](docs/en/LICENSE.md). See the [privacy policy](docs/en/PRIVACY.md) for how PABT handles your data.
+
+1. Download **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)** and extract it to a permanent folder. GitHub’s **Source code** archives contain the documentation and screenshots.
+2. Open `edge://extensions`, `chrome://extensions` or `opera://extensions` in the address bar.
+3. Enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`.
+4. Sign in to Pixiv in the same browser profile. Open PABT, check your profile ID and choose **Load bookmarks**. Use the book icon to load novels separately.
+
+English is the default. To switch languages, open **Settings → General → Interface language**.
 
 ![PABT gallery showing search, translated tags, filters and a grid of public bookmarks](images/gallery.png)
 
-PABT is a desktop extension for **Microsoft Edge, Google Chrome and Opera**. It keeps a searchable copy of your Pixiv bookmarks in your browser profile. Artwork and novels have separate collections, each with public and private bookmarks.
+PABT keeps a searchable copy of your Pixiv bookmarks in your browser profile. Artwork and novels have separate collections, each with public and private bookmarks.
 
-Looking for a sunset you saved years ago? Combine tags and narrow the results by artist or date. Organizing a collection with thousands of untagged works? Start with **Without my tags**, select matches across pages and review the changes before sending them to Pixiv.
+Looking for a sunset you saved years ago? Combine tags and narrow the results by artist or date. To organize a large collection, start with **Without my tags**, select matches across pages and review the changes before sending them to Pixiv.
 
 ## Features
 
@@ -39,15 +50,6 @@ Looking for a sunset you saved years ago? Combine tags and narrow the results by
 | **Downloads** | Save originals, TXT novels and WebM or ZIP animations. Group files by creator, build a ZIP, resume queues and skip duplicates. |
 | **Backups and recovery** | Export and restore JSON or `.pabt` backups, look up unavailable works in the archive and save diagnostic reports. |
 | **Preferences** | Choose from four languages, switch themes, resize cards, hide sensitive covers and manage the preview cache. |
-
-## Installation
-
-1. Read the [license](docs/en/LICENSE.md) and [privacy policy](docs/en/PRIVACY.md). PABT is free for personal, non-commercial use.
-2. Download **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)** and extract it to a permanent folder. GitHub’s automatic **Source code** archives contain the documentation and screenshots.
-3. Open `edge://extensions`, `chrome://extensions` or `opera://extensions`. Enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`.
-4. Sign in to Pixiv in the same browser profile. Open PABT, check the profile ID and choose **Load bookmarks**. Load novels separately using the book icon.
-
-English is the default. To switch languages, open **Settings → General → Interface language**.
 
 ## Screenshots
 
