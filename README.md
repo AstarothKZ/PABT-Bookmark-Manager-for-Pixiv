@@ -5,6 +5,7 @@
 <p align="center">Search thousands of bookmarks offline, edit tags across pages and resume interrupted batches.</p>
 <p align="center">
   <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">Download PABT 1.0.0 (ZIP)</a></b> ·
+  <a href="#features">Features</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#documentation">Documentation</a>
@@ -21,6 +22,23 @@
 PABT is a desktop extension for **Microsoft Edge, Google Chrome and Opera**. It keeps a searchable copy of your Pixiv bookmarks in your browser profile. Artwork and novels have separate collections, each with public and private bookmarks.
 
 Looking for a sunset you saved years ago? Combine tags and narrow the results by artist or date. Organizing a collection with thousands of untagged works? Start with **Without my tags**, select matches across pages and review the changes before sending them to Pixiv.
+
+## Features
+
+| Feature | What you can do |
+| --- | --- |
+| **Collections** | Browse saved lists of public and private bookmarks offline. Keep artwork and novels separate and switch between Pixiv profiles. |
+| **Sync** | Pick up new bookmarks with a quick refresh or run a full sync to compare changes across the collection. |
+| **Search** | Include or exclude tags and creators. Use exact or partial matches, tag translations and custom synonyms. Search titles and descriptions too. |
+| **Filters** | Narrow results by work type, visibility, availability, AI label, age rating, date, orientation, resolution, page count or novel length. |
+| **Sorting and selection** | Shuffle results or sort by bookmark order, publication date, title or length. Select across pages and share selections between tabs. |
+| **Bookmark tags** | Filter by personal tags, find untagged works, create or rename tags and preview bulk additions and removals. |
+| **Edit history** | Pause, verify, resume or retry batches. Review skipped items, export logs and undo eligible tag edits. |
+| **Visibility and trash** | Make bookmarks public or private in bulk. Set them aside locally, restore them or remove them permanently from Pixiv. |
+| **Viewer and reader** | Zoom into illustrations, flip through manga, preview Ugoira animations and read novels with on-device translation where supported. |
+| **Downloads** | Save originals, TXT novels and WebM or ZIP animations. Group files by creator, build a ZIP, resume queues and skip duplicates. |
+| **Backups and recovery** | Export and restore JSON or `.pabt` backups, look up unavailable works in the archive and save diagnostic reports. |
+| **Preferences** | Choose from four languages, switch themes, resize cards, hide sensitive covers and manage the preview cache. |
 
 ## Installation
 
