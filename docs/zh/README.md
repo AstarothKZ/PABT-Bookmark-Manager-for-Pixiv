@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../../images/pabt.png" width="82" height="82" alt="">
 </p>
-<h1 align="center">PABT — Bookmark Manager for Pixiv</h1>
+<h1 align="center">PABT — Bookmark Manager for Pixiv · Firefox</h1>
 <p align="center">
   <a href="../../README.md">English</a> ·
   <a href="../ru/README.md">Русский</a> ·
@@ -10,21 +10,26 @@
 </p>
 <p align="center">离线搜索数千条 Pixiv 收藏，跨页批量编辑标签，随时继续中断的任务。</p>
 <p align="center">
-  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">下载 PABT 1.0.0（ZIP）</a></b> ·
-  <a href="#安装">安装</a> ·
+  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/archive/refs/heads/firefox.zip">下载 Firefox 源码（ZIP）</a></b> ·
+  <a href="#安装">临时安装</a> ·
   <a href="#主要功能">主要功能</a> ·
   <a href="#界面截图">界面截图</a> ·
-  <a href="#文档">文档</a>
+  <a href="#文档">文档</a> ·
+  <a href="../../SOURCE.md">源代码</a>
 </p>
 
 ## 安装
 
-PABT 适用于桌面版 **Microsoft Edge、Google Chrome 和 Opera**，可供个人非商业用途免费使用。使用前请阅读[许可协议](LICENSE.md)和[隐私政策](PRIVACY.md)。
+**桌面版 Firefox 142 及以上** · 首次使用前请阅读[许可协议](LICENSE.md)和[隐私政策](PRIVACY.md)。
 
-1. 下载 **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)**，解压到准备长期保留的文件夹。GitHub 自动生成的 **Source code** 压缩包包含文档和截图。
-2. 在浏览器地址栏输入 `edge://extensions`、`chrome://extensions` 或 `opera://extensions`。
-3. 开启 **开发者模式**，点击 **加载已解压的扩展程序**，选择包含 `manifest.json` 的文件夹。
-4. 在同一浏览器个人资料中登录 Pixiv。打开 PABT，核对个人资料 ID 后点击 **Load bookmarks**（加载收藏）。小说需点击书本图标单独加载。
+1. 下载并解压 [Firefox 分支 ZIP 文件](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/archive/refs/heads/firefox.zip)。
+2. 在 Firefox 142 或更高版本中打开 `about:debugging#/runtime/this-firefox`。
+3. 点击 **临时载入附加组件**，然后选择 `firefox/manifest.json`。
+4. 在普通的非容器标签页中登录 Pixiv。通过扩展菜单打开 PABT，核对 ID，然后点击 **Load bookmarks**（加载收藏）。小说需单独加载。
+
+> 重启 Firefox 后临时扩展会被移除。切换版本前请备份收藏。
+
+Edge、Chrome 和 Opera 用户请查看 [Chromium 安装说明](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/blob/main/docs/zh/README.md#安装)。
 
 **切换为简体中文** — 界面默认为英语。打开 **Settings → General → Interface language**，选择 **简体中文**。
 
@@ -46,7 +51,7 @@ PABT 在浏览器个人资料中保存可供搜索的收藏列表。插画和漫
 | **收藏标签** | 按个人标签筛选，找出未添加标签的收藏，创建或重命名标签，预览批量添加或移除的结果。 |
 | **操作历史** | 暂停、核对、继续或重试任务，查看跳过的条目，导出日志，撤销符合条件的标签编辑。 |
 | **可见性与回收站** | 批量设为公开或非公开，移入本地回收站，恢复收藏或从 Pixiv 永久移除。 |
-| **浏览与阅读** | 放大插画、翻阅漫画、预览 Ugoira 动图和阅读小说。在支持的浏览器中使用本地翻译。 |
+| **浏览与阅读** | 放大插画、翻阅漫画、预览 Ugoira 动图和阅读小说。本地翻译需要浏览器支持 Translator API。 |
 | **下载** | 保存原图、TXT 小说以及 WebM 或 ZIP 格式的动图。按作者分文件夹、合并打包、继续下载或跳过已下载的文件。 |
 | **备份与恢复** | 导出和恢复 JSON 或 `.pabt` 备份，在存档中查找无法访问的作品信息，保存诊断报告。 |
 | **偏好设置** | 切换四种界面语言和明暗主题，调整卡片大小，隐藏敏感内容封面，管理预览缓存。 |
@@ -88,9 +93,9 @@ PABT 在浏览器个人资料中保存可供搜索的收藏列表。插画和漫
 
 点击封面可同时查看作品、标签和作者信息。用 **← →** 切换作品，用 **↑ ↓** 翻阅漫画，按 **Esc** 返回图库。可以在查看器中播放 Ugoira 动图，也可将鼠标悬停在封面上预览。
 
-小说正文会在打开作品时加载。如果浏览器支持所选语言组合，可以在设备上翻译、切回原文，也可以为接下来打开的小说启用自动翻译。
+打开小说时才会加载正文。截图中的翻译需要浏览器的 Translator API 支持所选语言组合。
 
-| 作品查看器 | 在设备上翻译小说 |
+| 作品查看器 | 支持本地翻译的浏览器中的小说阅读界面 |
 | --- | --- |
 | [![插画、分辨率、作者、作品标签和收藏操作](../../images/viewer.png)](../../images/viewer.png) | [![从日语翻译为英语的小说和切换回原文的按钮](../../images/novels.png)](../../images/novels.png) |
 
@@ -98,7 +103,7 @@ PABT 在浏览器个人资料中保存可供搜索的收藏列表。插画和漫
 
 移入 **回收站** 后，收藏只会在 PABT 中隐藏，仍然保留在 Pixiv 上。你可以随时恢复，或选择 **永久移除**，从 Pixiv 移除这条收藏及其个人标签。
 
-在 **下载** 中可以保存插画原图、漫画页面、TXT 小说以及 WebM 或附带 JSON 的 ZIP 格式动图。可以把多件作品合并为一个 ZIP，也可以按作者分文件夹存放。下载历史可用于继续中断的队列或跳过已保存的文件。
+可将文件保存到 Firefox 下载目录的子文件夹。首次保存时请允许管理下载。可保存插画原图、漫画页面、TXT 小说以及 WebM 或附带 JSON 的 ZIP 格式动图。在下载历史中可以继续任务或跳过已保存的文件。
 
 | 从本地回收站恢复 | 查看下载队列 |
 | --- | --- |
@@ -115,7 +120,7 @@ PABT 在浏览器个人资料中保存可供搜索的收藏列表。插画和漫
 
 从备份恢复的收藏在完成完整同步前为只读状态。备份不包含作品原文件、文件夹权限或未完成的队列。退出 Pixiv 后本地副本仍会保留。请妥善保护浏览器个人资料和导出的文件。
 
-**更新 PABT** — 分别备份各收藏列表，完成或暂停任务，并关闭 PABT 标签页。替换原文件夹中的扩展文件，在同一浏览器个人资料中重新加载扩展。卸载扩展可能清除本地历史和队列。
+**更新 PABT** — 更新前请分别备份收藏并完成或暂停任务。临时版可在 `about:debugging` 中从原目录重新加载，签名版通过 `about:addons` 更新。卸载扩展可能清除本地数据。
 
 ## 文档
 

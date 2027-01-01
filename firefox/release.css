@@ -1,0 +1,109 @@
+#query[aria-busy=true]{cursor:progress;background:linear-gradient(90deg,transparent 5%,var(--accent) 45%,transparent 90%) 0 100%/50% 2px no-repeat;animation:queryBusy 1s linear infinite}
+@keyframes queryBusy{from{background-position:-100% 100%}to{background-position:200% 100%}}
+@media(prefers-reduced-motion:reduce){#query[aria-busy=true]{animation:none;background-position:center bottom}}
+#issueList .issueTools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-block:8px}
+#issueList .issueTools select{max-width:100%;margin-right:auto}
+#issueList .issueTools button{padding:4px 8px;min-width:32px}
+#legacyZip{margin-block:4px;white-space:normal}
+#deskBody .pausedTask .backupLine{max-height:180px;overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+/* Keep the dialog surface fixed. Only its inner region scrolls. */
+#compose,#compose.single,#log{padding:0;overflow:hidden}
+#compose[open],#log[open]{display:flex;flex-direction:column;max-height:90vh}
+.toolBody,#composeBody{min-height:0;padding:24px;overflow-y:auto;overscroll-behavior:contain}
+#compose.single #composeBody{padding:21px}
+.toolBody{position:relative;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.toolBody>:not(.scrollList){flex-shrink:0}
+.toolBody.scrollMenu>.scrollLane{right:13px}
+#log .planScroll #issueRows{padding-right:14px}
+.toolDialog h2,.toolDialog .row>small,.toolDialog button,.toolBody>*,#logBody .row{min-width:0}
+.toolBody>.row>.icon,#composeBody>.row>.icon,.studio>.row>.icon{flex:none}
+.toolBody .scrollList .bookLine>div{flex:1}
+#logStats .row,#planStats .row{overflow-wrap:anywhere}
+#deskBody{overflow-x:hidden}
+@media(max-width:540px){
+  #logStats,#planStats{grid-template-columns:1fr}
+  .toolBody .dialogActions{gap:7px}
+}
+@media(max-width:630px),(max-height:520px){
+  .toolBody{padding:16px}
+  .toolBody.scrollMenu>.scrollLane{right:9px}
+}
+@media(max-height:460px){
+  .toolBody .scrollList{min-height:100px}
+  #tagList{padding:14px}#tagList p{display:none}
+}
+#composeBody :is(#newTags,.example,.pill,#target,#targetNote){max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.planScroll{position:relative}
+#compose #planRows{padding-right:13px}
+#compose .scrollLane{right:3px}
+#composeBody #planTags .pill{display:inline-block}
+@media(max-width:630px){#compose #composeBody{padding:16px}}
+#viewer[open]{display:flex;flex-direction:column;overflow:hidden;max-width:96vw}
+#viewer .viewerTop{flex:none;gap:6px;min-width:0}
+#viewer .viewerTop .actions{flex-shrink:0}
+#viewer .viewerBody{min-height:0;min-width:0;width:100%;overflow:hidden;grid-template-rows:minmax(0,1fr)}
+#viewer .visual,#viewer .detail,#viewer #frame{min-width:0;min-height:0;max-width:100%}
+#viewer .visual{overflow:hidden}
+#viewer .scrollThumb::before{inset:0 -4px}
+#viewer .detail{overflow-x:hidden;overflow-y:auto}
+#viewer .detail>*,#viewer .workFoot>div,#viewer #traits>*,#viewer #artTags>*,#viewer #myTags>*,#viewer .detail .pill>*{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#viewer #artTags button,#viewer .detail .pill{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#viewer #frame:not(.fullSize){overflow-x:hidden}
+#viewer #frame.fullSize{overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+#viewer #frame.fullSize::-webkit-scrollbar{display:none}
+#frame.fullSize img{touch-action:pan-x pan-y;user-select:none}
+#viewer .workTagHead,#viewer #workActions{flex-wrap:wrap}
+@media(max-width:500px){#viewer .viewerTop{padding:6px 9px;font-size:12px}#viewer .viewerTop .icon{padding:6px}}
+.noticeInner,.syncTools{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+#healthWarning{font-size:13px;margin:12px 0;padding:10px 15px;border-radius:12px;background:var(--warn-bg);color:var(--caution)}
+#healthBrief{display:block;color:var(--sub);margin:7px 0 11px}
+#dataPane>.row h3{margin:0}
+#dataPane .syncTools button,#dataPane #healthButton{font-size:13px;padding:7px 10px}
+#deskBody .muted,#deskBody .archiveDesc,#rememberedWork small{display:block;line-height:1.55;color:var(--sub);font-size:12px;overflow-wrap:anywhere}
+#deskBody h3{margin:15px 0 8px}
+#deskBody .archiveGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0}
+.archiveGrid button,.restoreChoice,.healthLine{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;text-align:left;font-size:13px;overflow-wrap:anywhere}
+.archiveGrid button{border:0;border-radius:11px;background:var(--input);padding:10px 13px;font-weight:500}
+.archiveGrid button b{font-variant-numeric:tabular-nums}
+.archiveGrid button:is(:hover:enabled,[aria-pressed=true]){background:var(--tint);color:var(--accent)}
+.restoreChoice,.healthLine{padding:10px 3px;border-bottom:1px solid var(--edge)}
+.restoreChoice input{flex-shrink:0}
+.restoreChoice{cursor:pointer;justify-content:flex-start;gap:11px}
+.restoreChoice>span{flex:1}
+.restoreChoice>b{font-variant-numeric:tabular-nums}
+.restoreChoice:has(:disabled){opacity:.6;cursor:default}
+.restoreCommit{position:sticky;bottom:-18px;margin:12px -4px 0;padding:10px 4px 14px;background:var(--surface);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.restoreCommit small{flex:1 1 200px}
+#deskBody .healthLine b{white-space:nowrap;flex:none}
+#deskBody .healthLine.warn,#deskBody .caution{color:var(--caution)}
+.archiveItem{display:flex;align-items:flex-start;gap:12px;overflow-wrap:anywhere;padding:12px 0;border-bottom:1px solid var(--edge)}
+.archiveItem>div{flex:1;min-width:0}
+.archiveItem small,.archiveItem b{display:block;margin-bottom:3px;overflow-wrap:anywhere}
+.archiveItem .link,#rememberedWork button{font-size:12px;padding:3px 4px 3px 0}
+.archiveItem .actions{gap:4px 12px;flex-wrap:wrap}
+.pastCover{width:62px;height:62px;flex:none;border-radius:8px;object-fit:cover}
+#rememberedWork{background:var(--input);border-radius:11px;margin:14px 0 3px;padding:12px}
+#rememberedWork .pastCover{display:block;margin:7px 0}
+#rememberedWork .actions{flex-wrap:wrap}
+#deskBody .restoreChoices{margin:10px 0}
+#deskBody .diffCount{font-size:12px;color:var(--sub)}
+@media(max-width:520px){#deskBody .archiveGrid{grid-template-columns:minmax(0,1fr)}.archiveItem .pastCover{width:44px;height:44px}}
+
+#dataPane #exportOptions{margin:0 0 14px;font-size:13px}
+#exportOptions>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:10px 20px;margin-top:12px}
+#exportOptions label{display:flex;align-items:center;gap:8px;cursor:pointer}
+#exportOptions input{flex-shrink:0}
+#deskBody details.backupLine{overflow-wrap:anywhere}
+
+/* Never paint the uninitialised header or a welcome card over a saved gallery. */
+html[data-boot]{background:var(--page)}
+html[data-boot] body{visibility:hidden}
+html[data-boot]::before{
+  content:"";position:fixed;top:calc(50% - 12px);left:calc(50% - 12px);
+  width:20px;height:20px;border:2px solid var(--edge);border-top-color:var(--accent);
+  border-radius:50%;pointer-events:none;
+  animation:bootReveal .12s .18s both,bootSpin .85s linear infinite
+}
+@keyframes bootReveal{from{opacity:0}to{opacity:1}}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html[data-boot]::before{animation:none}}

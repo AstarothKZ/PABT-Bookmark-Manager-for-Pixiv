@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Ilya Korobeynikov">
+<title>PABT 1.0.0 — 文档</title>
+<link rel="icon" href="../icon32.png">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="contact.css">
+<script defer src="contact.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap">
+<div class="brand"><img src="../pabt.svg" width="48" height="48" alt=""><div><h1>PABT <span class="version">1.0.0</span></h1><small lang="en">Pixiv Astaroth's Bookmarks Toolkit</small></div></div>
+<nav class="languages" aria-label="语言">
+<a href="en.html" lang="en" hreflang="en">English</a>
+<a href="ru.html" lang="ru" hreflang="ru">Русский</a>
+<a href="ja.html" lang="ja" hreflang="ja">日本語</a>
+<a href="zh.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a>
+</nav></div></header>
+<div class="wrap layout">
+<aside><nav aria-label="文档">
+<a class="item" href="#guide"><span aria-hidden="true">01</span>使用指南</a>
+<a class="item" href="#privacy"><span aria-hidden="true">02</span>隐私政策</a>
+<a class="item" href="#license"><span aria-hidden="true">03</span>最终用户许可协议</a>
+</nav><small>© 2026 Ilya Korobeynikov<br><button type="button" class="copyEmail" title="复制邮箱地址" translate="no">korobeynikia@gmail.com</button><br><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv" target="_blank" rel="noopener noreferrer">GitHub ↗</a></small></aside>
+<main>
+<article id="guide" aria-labelledby="heading-0">
+<div class="number">PABT 1.0.0 · 01 / 03</div>
+<h2 id="heading-0">使用指南</h2>
+<p>PABT 可以帮你从数千条 Pixiv 收藏中找到作品，按标签整理收藏，并继续中断的编辑。已加载的列表支持离线搜索。同步、查看原图和提交更改需要连接 Pixiv。</p>
+<h3>在 Firefox 中安装 PABT</h3>
+<ol>
+  <li>请阅读<a href="#license">许可协议</a>和<a href="#privacy">隐私政策</a>。在桌面版 Firefox 142 或更高版本中安装由 Mozilla 签名的扩展。</li>
+  <li>在 Firefox 常规窗口的非容器标签页中登录 Pixiv，从扩展菜单打开 PABT。默认语言为英语。请在 <strong>Settings → General → Interface language</strong> 中选择简体中文。</li>
+  <li>开发用临时扩展在 Firefox 重启后失效。切换至签名版之前请先备份。</li>
+</ol>
+<h3>首次加载</h3>
+<p>确认个人资料 ID 后点击 <strong>加载收藏</strong>。插画和漫画共用一个收藏列表，小说需要单独加载。两个列表均包含公开和非公开收藏。处理期间请保持 PABT 标签页打开，避免切换 Pixiv 账号。</p>
+<p>使用 <strong>快速刷新</strong> 查找新增收藏。如果在 Pixiv 上编辑了标签或删除了旧收藏，请进行 <strong>完整同步</strong>。可在 <strong>设置 → 数据 → 变更</strong> 中比较更新前后的结果。</p>
+<h3>整理大量收藏</h3>
+<ol>
+  <li>筛选尚未添加个人标签的收藏。用 <strong>+</strong> 加入作品标签，用 <strong>−</strong> 排除其他标签，再按作者、日期或图片尺寸缩小范围。</li>
+  <li>选择几件作品。更改筛选条件后，之前的选择仍会保留。请留意因筛选而隐藏的已选作品以及其他页面的选择。</li>
+  <li>打开标签编辑器，输入标签，例如 <strong>night_sky</strong>。空格用于分隔标签。每条收藏最多可以添加十个标签。</li>
+  <li>核对列表后再确认。确认后会将更改提交至 Pixiv。全局重命名收藏标签会影响整个当前列表，包括非公开收藏和本地回收站中的条目。</li>
+</ol>
+<h3>中断后如何恢复</h3>
+<p>打开 <strong>历史</strong>。如果提交后连接中断，请先核对结果。暂停后，已发送的批次仍可能完成。点击 <strong>继续</strong> 可处理剩余队列。停止任务会保留已完成的更改。</p>
+<blockquote>如果收藏数据没有变化，可以撤销已核实的标签添加或移除操作。全局重命名、可见性更改和永久删除无法撤销。移入回收站仅在 PABT 中隐藏收藏。永久删除会从 Pixiv 上移除收藏及其个人标签。</blockquote>
+<h3>查看与下载</h3>
+<p>点击封面打开作品。用 <strong>← →</strong> 切换作品，用 <strong>↑ ↓</strong> 翻页，按 <strong>Esc</strong> 关闭。小说能否本地翻译取决于浏览器和语言组合。</p>
+<p>可在 Firefox 下载目录中指定子文件夹。首次保存作品时请允许管理下载。可以保存原图、TXT 格式的小说、WebM 格式的动画或包含 JSON 的动画 ZIP。还可以将多件作品合并为一个 ZIP。要恢复下载，请打开下载历史。若已删除本地文件并希望重新下载，请关闭跳过已下载作品的选项。</p>
+<h3>备份与更新</h3>
+<p>在每个收藏列表中打开 <strong>设置 → 数据 → 保存备份</strong>。不超过 300 MiB 的备份采用 JSON 格式，更大的备份会自动保存为 <strong>.pabt</strong> 文件。请妥善保管备份。备份不包含作品原文件、未完成的队列或文件夹权限。</p>
+<p>使用 <strong>数据 → 打开备份</strong> 预览内容。完整列表只能恢复到空的收藏列表中。恢复不会更改 Pixiv 上的收藏。完成完整同步之前，恢复的列表为只读状态。导入的历史记录不能用于恢复未完成的任务。</p>
+<p>更新前，请分别备份收藏并完成或暂停任务。在同一浏览器个人资料中通过 about:addons 更新。卸载扩展可能清除本地历史和队列。</p>
+<p>更多说明见 <strong>设置 → 帮助</strong>。联系支持时，请提供 PABT 版本、浏览器和出现问题前的操作步骤。请勿附上完整收藏备份。</p>
+<footer class="byline"><span>© 2026 Ilya Korobeynikov</span><a href="#top">返回顶部 ↑</a></footer>
+</article>
+<article id="privacy" aria-labelledby="heading-1">
+<div class="number">PABT 1.0.0 · 02 / 03</div>
+<h2 id="heading-1">隐私政策</h2>
+<p>本政策适用于 PABT 1.0.0。开发者为 Ilya Korobeynikov（俄罗斯）。如有隐私或支持方面的问题，请联系 <button type="button" class="copyEmail" title="复制邮箱地址" translate="no">korobeynikia@gmail.com</button>。</p>
+<h3>Firefox 权限</h3>
+<p>PABT 根据你的操作向 Pixiv 发送所需的个人资料 ID、收藏 ID、作品 ID、标签和可见性选项。图片从 Pixiv 图片服务器加载。扩展使用 Firefox 的现有登录会话，无需在扩展内输入 Pixiv 密码。</p>
+<p>安装时 Firefox 会提示数据使用权限。可在 about:addons → PABT → 权限中查看网站访问权限。保存作品时才会请求额外的下载管理权限。退出 Pixiv 后本地收藏仍保留在浏览器个人资料中。</p>
+<h3>浏览器中的数据</h3>
+<p>PABT 在浏览器个人资料中保存账号、作品和收藏的 ID、标题、作者信息、图片链接、标签和可见性设置，包括非公开收藏。这些信息用于搜索、排序以及比较更新前后的收藏。</p>
+<p>为继续处理任务并保留操作记录，PABT 会保存偏好设置、选择结果、词典、标签翻译、变更与下载历史、本地回收站和队列。下载记录可能包含文件路径。浏览器可以保留对所选文件夹的引用。每个收藏列表的预览缓存最多为 128 MB，可能包括非公开作品封面和动画缩略图。</p>
+<p>PABT 不会要求输入 Pixiv 密码，也不会将收藏、使用统计或自动生成的报告发送给开发者。本版本不含第三方广告或分析模块。</p>
+<h3>网络请求</h3>
+<ul>
+  <li><strong>Pixiv。</strong> PABT 使用浏览器在 www.pixiv.net 上的现有登录会话识别个人资料、同步收藏、打开作品和提交编辑。根据操作的不同，请求可能包含 ID、标签、可见性选项和必要的技术信息。在线建议和标签翻译功能会将相关搜索片段或标签发送至 Pixiv。</li>
+  <li><strong>图片。</strong> PABT 从 i.pximg.net 获取封面、头像和原始媒体文件。扩展向该主机发起请求时会在 Referer 请求头中注明 Pixiv 的网址。网络服务会收到 IP 地址等连接信息。</li>
+  <li><strong>无法访问的作品。</strong> 点击放大镜后，浏览器的搜索服务会收到“pixiv”和作品 ID。筛选本地列表不会触发此搜索。</li>
+  <li><strong>小说。</strong> 启用翻译后，浏览器内置的翻译功能会处理文本。浏览器可能需要下载语言模型。</li>
+</ul>
+<h3>文件与支持</h3>
+<p>下载的作品、备份、导出的日志和诊断报告会保存在所选位置。备份和日志可能包含私人信息。共享前请检查文件内容。请勿向支持邮箱发送密码、Cookie、会话令牌或收藏备份。</p>
+<p>如果你给开发者发送邮件，包括 Gmail 在内的邮件服务会处理发件地址、正文和附件。开发者使用这些信息回复和调查问题。相关数据可能在你所在国家或地区以外处理。通信记录保留至问题解决，此后仅在有合法依据的情况下继续保留。如需查阅、更正或删除通信中的个人信息，请联系 <button type="button" class="copyEmail" title="复制邮箱地址" translate="no">korobeynikia@gmail.com</button>。</p>
+<h3>保留和删除</h3>
+<blockquote>退出 Pixiv 不会清除本地收藏。能够访问同一浏览器个人资料的人可能看到非公开收藏。在共用设备上请使用独立的浏览器个人资料。</blockquote>
+<p>在 <strong>设置 → 数据</strong> 中可以关闭预览存储、清除缓存，或选择 <strong>删除本地副本</strong> 清除当前收藏列表。其他列表或账号需要分别操作。删除本地副本不会更改 Pixiv 上的收藏。部分设置可能一直保留到清除扩展数据或卸载扩展为止。浏览器的普通缓存和磁盘上的文件需要单独清理。</p>
+<h3>政策更新</h3>
+<p>如数据处理方式发生改变，对应版本将附上更新后的政策。本政策不代表你同意今后出于广告目的处理数据。</p>
+<footer class="byline"><span>© 2026 Ilya Korobeynikov</span><a href="#top">返回顶部 ↑</a></footer>
+</article>
+<article id="license" aria-labelledby="heading-2">
+<div class="number">PABT 1.0.0 · 03 / 03</div>
+<h2 id="heading-2">最终用户许可协议</h2>
+<p>本协议适用于 PABT — Bookmark Manager for Pixiv 1.0.0。权利人及许可方为 Ilya Korobeynikov（俄罗斯）。联系邮箱为 <button type="button" class="copyEmail" title="复制邮箱地址" translate="no">korobeynikia@gmail.com</button>。</p>
+<h3>1. 接受条款</h3>
+<p>首次运行前请阅读本协议。首次打开 PABT 面板即表示你接受本协议。若不同意，请勿运行本程序，并从设备中删除其副本。</p>
+<h3>2. 许可范围</h3>
+<p>权利人在专有权存续期间授予你全球范围内免费、非独占的许可，供个人非商业使用本版本。你可以在自己的设备上下载、安装、存储和运行未经修改的副本，制作个人备份，并使用程序管理自己的收藏。</p>
+<p>你可以分享官方发布页面的链接，并在评测中提及程序名称。本许可不转让程序的专有权。</p>
+<h3>3. 使用限制</h3>
+<p>下列行为需要另行获得权利人的书面许可。</p>
+<ul>
+  <li>修改程序代码或资源，制作或分发衍生版本。</li>
+  <li>重新发布或分发程序全部或部分的副本，包括通过镜像站、代码仓库、扩展商店或软件合集提供副本。</li>
+  <li>销售、再许可、商业使用，或将本程序纳入付费产品或服务。</li>
+  <li>删除作者信息或将本程序冒充为自己的作品。</li>
+</ul>
+<p>上述限制仅在法律允许的范围内适用，不影响依法不得通过协议排除的权利。更改界面设置、个人标签、词典或其他用户数据不属于修改程序。</p>
+<h3>4. 免费基础程序</h3>
+<p>基础程序将保持免费。作者今后可能另行提供可选付费功能、自愿捐助渠道或含广告的版本。本协议不产生付款义务，也不代表你同意接收广告或为广告目的处理数据。附加项目的条件将另行说明。</p>
+<h3>5. Pixiv 与第三方作品</h3>
+<p>PABT 是独立项目，与 Pixiv 无隶属关系。本许可仅适用于程序，不授予你对第三方作品、文本或其他材料的权利。请遵守 Pixiv 的条款、尊重作者权利并遵守适用法律。</p>
+<h3>6. 可用性与责任</h3>
+<p>功能的可用性取决于浏览器、Pixiv 和网络状况。权利人不保证程序始终正常运行、本地数据始终保留或与网站未来的变更兼容。请做好备份并在提交前核对更改范围。部分 Pixiv 操作无法撤销。</p>
+<p>程序在法律允许的范围内按现状提供。本协议不排除法定强制保障，也不限制依法不得限制的责任。</p>
+<h3>7. 终止使用</h3>
+<p>你可以随时删除本程序及其副本以停止使用。停止使用不会撤销已提交至 Pixiv 的更改。下载的作品和你的数据不属于本软件许可的范围。如需其他使用许可，请联系权利人。</p>
+<footer class="byline"><span>© 2026 Ilya Korobeynikov</span><a href="#top">返回顶部 ↑</a></footer>
+</article>
+</main></div>
+</body>
+</html>

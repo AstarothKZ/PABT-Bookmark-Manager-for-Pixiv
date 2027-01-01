@@ -1,7 +1,7 @@
 <p align="center">
   <img src="images/pabt.png" width="82" height="82" alt="">
 </p>
-<h1 align="center">PABT — Bookmark Manager for Pixiv</h1>
+<h1 align="center">PABT — Bookmark Manager for Pixiv · Firefox</h1>
 <p align="center">
   <b>English</b> ·
   <a href="docs/ru/README.md">Русский</a> ·
@@ -10,21 +10,26 @@
 </p>
 <p align="center">Search thousands of Pixiv bookmarks offline, edit tags across pages and resume interrupted batches.</p>
 <p align="center">
-  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">Download PABT 1.0.0 (ZIP)</a></b> ·
-  <a href="#installation">Installation</a> ·
+  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/archive/refs/heads/firefox.zip">Firefox source ZIP</a></b> ·
+  <a href="#installation">Temporary install</a> ·
   <a href="#features">Features</a> ·
   <a href="#screenshots">Screenshots</a> ·
-  <a href="#documentation">Documentation</a>
+  <a href="#documentation">Documentation</a> ·
+  <a href="SOURCE.md">Source files</a>
 </p>
 
 ## Installation
 
-Desktop extension for **Microsoft Edge, Google Chrome and Opera**. Free for personal, non-commercial use under the [license](docs/en/LICENSE.md). See the [privacy policy](docs/en/PRIVACY.md) for how PABT handles your data.
+**Firefox 142+ for desktop** · Read the [license](docs/en/LICENSE.md) and [privacy policy](docs/en/PRIVACY.md) before first use.
 
-1. Download **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)** and extract it to a permanent folder. GitHub’s **Source code** archives contain the documentation and screenshots.
-2. Open `edge://extensions`, `chrome://extensions` or `opera://extensions` in the address bar.
-3. Enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`.
-4. Sign in to Pixiv in the same browser profile. Open PABT, check your profile ID and choose **Load bookmarks**. Use the book icon to load novels separately.
+1. Extract the [Firefox branch ZIP](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/archive/refs/heads/firefox.zip).
+2. In Firefox 142 or newer, open `about:debugging#/runtime/this-firefox`.
+3. Select **Load Temporary Add-on**, then open `firefox/manifest.json`.
+4. Sign in to Pixiv in a regular tab outside a container, open PABT from Extensions, check your Pixiv ID and select **Load bookmarks**. Load novels separately.
+
+> Restarting Firefox removes temporary installations. Back up your collection before changing installations.
+
+For Edge, Chrome or Opera, follow the [Chromium installation guide](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv#installation).
 
 English is the default. To switch languages, open **Settings → General → Interface language**.
 
@@ -46,7 +51,7 @@ Looking for a sunset you saved years ago? Combine tags and narrow the results by
 | **Bookmark tags** | Filter by personal tags, find untagged works, create or rename tags and preview bulk additions and removals. |
 | **Edit history** | Pause, verify, resume or retry batches. Review skipped items, export logs and undo eligible tag edits. |
 | **Visibility and trash** | Make bookmarks public or private in bulk. Set them aside locally, restore them or remove them permanently from Pixiv. |
-| **Viewer and reader** | Zoom into illustrations, flip through manga, preview Ugoira animations and read novels with on-device translation where supported. |
+| **Viewer and reader** | Zoom into illustrations, flip through manga, preview Ugoira and read novels. Local translation needs the Translator API. |
 | **Downloads** | Save originals, TXT novels and WebM or ZIP animations. Group files by creator, build a ZIP, resume queues and skip duplicates. |
 | **Backups and recovery** | Export and restore JSON or `.pabt` backups, look up unavailable works in the archive and save diagnostic reports. |
 | **Preferences** | Choose from four languages, switch themes, resize cards, hide sensitive covers and manage the preview cache. |
@@ -88,9 +93,9 @@ Select a page, individual works or all matching bookmarks. Open **Edit tags** an
 
 Open a cover to view a work alongside its tags and creator details. Use **← →** to switch works, **↑ ↓** to turn manga pages and **Esc** to return to the gallery. Play Ugoira animations in the viewer or preview them on hover.
 
-The novel reader loads text on demand. On supported browsers, you can translate a novel locally, switch back to the original and enable automatic translation for the next one. Availability depends on the language pair.
+The novel reader loads text on demand. The translation shown here requires a browser that supports the Translator API for the selected languages.
 
-| Artwork viewer | Novel reader with on-device translation |
+| Artwork viewer | Novel reader in a browser with local translation |
 | --- | --- |
 | [![Illustration beside its resolution, creator, public tags and bookmark controls](images/viewer.png)](images/viewer.png) | [![Novel reader displaying an English translation with controls for the Japanese original](images/novels.png)](images/novels.png) |
 
@@ -98,7 +103,7 @@ The novel reader loads text on demand. On supported browsers, you can translate 
 
 **Trash** hides a bookmark locally while keeping it on Pixiv. Restore it at any time or choose **Remove permanently** to delete the bookmark and its personal tags on Pixiv.
 
-**Downloads** can save original images, manga pages, novel text as TXT and animations as WebM or ZIP with JSON. Bundle several works in one ZIP or organize them into folders by creator. Download history lets you resume an interrupted queue or skip previously saved files.
+Save files in a subfolder under Firefox Downloads. Grant download permission when prompted. Save original images and manga, novels as TXT, and animations as WebM or ZIP with JSON. Resume downloads or skip items from your history.
 
 | Restore items from local trash | Review a download queue |
 | --- | --- |
@@ -115,7 +120,7 @@ The novel reader loads text on demand. On supported browsers, you can translate 
 
 A restored collection is read-only until a full sync. Backups exclude original media, folder permissions and unfinished queues. Signing out of Pixiv leaves your local copy in place. Keep your browser profile and exported files private.
 
-**Updating PABT** — Back up each collection, finish or pause active tasks and close PABT tabs. Replace the extension files in the original folder and reload the extension in the same browser profile. Uninstalling can erase local history and queues.
+**Updating PABT** — Back up each collection and finish or pause tasks. Reload a temporary installation from the same directory in `about:debugging`. For signed builds, use `about:addons`. Removing the extension can erase local records.
 
 ## Documentation
 

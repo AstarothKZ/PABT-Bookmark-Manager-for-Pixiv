@@ -1,9 +1,16 @@
 # Privacy policy
 
-**PABT — Bookmark Manager for Pixiv** · 1.0.0  
+**PABT — Bookmark Manager for Pixiv** · Firefox · 1.0.0
+
 © 2026 Ilya Korobeynikov · `korobeynikia@gmail.com` · [GitHub](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv)
 
 This policy covers PABT 1.0.0. The developer is Ilya Korobeynikov, Russia. For privacy or support questions, contact `korobeynikia@gmail.com`.
+
+## Firefox permissions
+
+Pixiv receives the numeric profile ID, bookmark and work IDs, tags and visibility choices needed for the actions you request. Images load from Pixiv’s image host. A Pixiv sign-in uses your Firefox session. PABT never asks you to type a Pixiv password into the extension.
+
+Firefox asks for data permissions when you install PABT. If the necessary access to Pixiv is disabled, you can review it under about:addons → PABT → Permissions. Managing downloads is optional and is requested when saving works. The local catalog is stored in this Firefox profile. Signing out of Pixiv leaves it on the device.
 
 ## Data in your browser
 

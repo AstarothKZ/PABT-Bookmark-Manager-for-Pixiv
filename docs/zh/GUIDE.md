@@ -1,16 +1,26 @@
 # 使用指南
 
-**PABT — Bookmark Manager for Pixiv** · 1.0.0  
+**PABT — Bookmark Manager for Pixiv** · Firefox · 1.0.0
+
 © 2026 Ilya Korobeynikov · `korobeynikia@gmail.com` · [GitHub](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv)
 
 PABT 可以帮你从数千条 Pixiv 收藏中找到作品，按标签整理收藏，并继续中断的编辑。已加载的列表支持离线搜索。同步、查看原图和提交更改需要连接 Pixiv。
 
-## 从 ZIP 文件安装
+## 在 Firefox 中安装
 
-1. 首次使用前，请阅读[最终用户许可协议](LICENSE.md)和[隐私政策](PRIVACY.md)。将 ZIP 解压到准备长期保留的文件夹。
-2. 打开 **edge://extensions**、**chrome://extensions** 或 **opera://extensions**。开启开发者模式，选择加载已解压的扩展程序。按钮名称因浏览器而异。
-3. 选择包含 **manifest.json** 的文件夹。安装后请勿移动该文件夹。
-4. 在同一浏览器个人资料中登录 Pixiv，点击扩展图标打开 PABT。默认语言为英语。可在 **Settings → General → Interface language** 中切换到简体中文。
+首次使用前请阅读[许可协议](LICENSE.md)和[隐私政策](PRIVACY.md)。
+
+1. 下载并解压 [Firefox 分支 ZIP 文件](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/archive/refs/heads/firefox.zip)。
+2. 在 Firefox 142 或更高版本中打开 `about:debugging#/runtime/this-firefox`。
+3. 点击 **临时载入附加组件**，然后选择 `firefox/manifest.json`。
+4. 在普通的非容器标签页中登录 Pixiv。通过扩展菜单打开 PABT，核对 ID，然后点击 **Load bookmarks**（加载收藏）。小说需单独加载。
+
+> 重启 Firefox 后临时扩展会被移除。切换版本前请备份收藏。
+
+Edge、Chrome 和 Opera 用户请查看 [Chromium 安装说明](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/blob/main/docs/zh/README.md#安装)。
+
+
+首次使用前请阅读[许可协议](LICENSE.md)和[隐私政策](PRIVACY.md)。
 
 ## 首次加载
 
@@ -35,7 +45,7 @@ PABT 可以帮你从数千条 Pixiv 收藏中找到作品，按标签整理收�
 
 点击封面打开作品。用 **← →** 切换作品，用 **↑ ↓** 翻页，按 **Esc** 关闭。小说能否本地翻译取决于浏览器和语言组合。
 
-在 **设置 → 下载** 中选择文件夹和格式。可以保存原图、TXT 格式的小说、WebM 格式的动画或包含 JSON 的动画 ZIP。还可以将多件作品合并为一个 ZIP。要恢复下载，请打开下载历史。若已删除本地文件并希望重新下载，请关闭跳过已下载作品的选项。
+可在 Firefox 下载目录中指定子文件夹。首次保存作品时请允许管理下载。可以保存原图、TXT 格式的小说、WebM 格式的动画或包含 JSON 的动画 ZIP。还可以将多件作品合并为一个 ZIP。要恢复下载，请打开下载历史。若已删除本地文件并希望重新下载，请关闭跳过已下载作品的选项。
 
 ## 备份与更新
 
@@ -43,6 +53,6 @@ PABT 可以帮你从数千条 Pixiv 收藏中找到作品，按标签整理收�
 
 使用 **数据 → 打开备份** 预览内容。完整列表只能恢复到空的收藏列表中。恢复不会更改 Pixiv 上的收藏。完成完整同步之前，恢复的列表为只读状态。导入的历史记录不能用于恢复未完成的任务。
 
-更新前，请完成或暂停任务，分别备份收藏并关闭 PABT 标签页。替换原文件夹中的扩展文件，然后在浏览器的扩展管理页面重新加载。请保留同一浏览器个人资料和扩展 ID。卸载扩展可能会清除本地数据。
+更新前请分别备份收藏并完成或暂停任务。临时版可在 `about:debugging` 中从原目录重新加载，签名版通过 `about:addons` 更新。卸载扩展可能清除本地数据。
 
 更多说明见 **设置 → 帮助**。联系支持时，请提供 PABT 版本、浏览器和出现问题前的操作步骤。请勿附上完整收藏备份。

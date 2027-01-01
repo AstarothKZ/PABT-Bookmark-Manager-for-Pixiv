@@ -1,0 +1,130 @@
+/* Bookmarks and tag library */
+.myField{min-width:0;font-size:13px;font-weight:600}
+#manageTags{gap:4px;padding:0 2px;font-size:12px;line-height:19px}
+#manageTags svg{width:14px;height:14px}
+#moreWrap{position:relative;flex:none}
+#moreActions{border-radius:50%;width:36px;height:36px;background:var(--soft);color:var(--text);border:0}
+#moreActions svg{stroke-width:3.7}
+#moreActions:is(:hover,[aria-expanded=true]):enabled{color:var(--accent);background:var(--tint)}
+.flyout{background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:7px;box-shadow:0 9px 36px #0003;z-index:50}
+#moreMenu{position:absolute;top:calc(100% + 6px);right:0;width:235px;max-width:90vw}
+#moreMenu::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px}
+.flyout>small{display:block;color:var(--sub);font-weight:600;font-size:12px;padding:5px 10px 8px}
+#moreMenu button{border:0;width:100%;border-radius:10px;justify-content:start;padding:10px;gap:10px;background:transparent;font-size:13px}
+#moreMenu button:hover:enabled{background:var(--soft)}
+#moreMenu #moveTrash{color:var(--red)}
+#moreMenu #moveTrash:hover:enabled{background:var(--pink)}
+#cardTags{position:fixed;display:flex;flex-direction:column;padding:4px 3px 4px 6px;border-radius:12px;width:min(276px,calc(100vw - 24px));overflow:hidden;overscroll-behavior:contain}
+#cardTagRows{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:9px}
+#cardTags>.scrollLane{right:0;width:12px}
+#cardTags>.scrollLane .scrollThumb{left:4px}
+#cardTags>.scrollLane .scrollThumb::before{inset:0 -4px}
+.mini.tagCount:is(:hover,[aria-expanded=true]){background:var(--tint);color:var(--accent)}
+.hoverTag{display:grid;grid-template-columns:minmax(0,1fr) 22px 22px;align-items:center;gap:4px;padding:3px 4px;border-top:1px solid var(--edge)}
+.hoverTag .name{display:block;color:var(--accent);font-size:12px;overflow-wrap:anywhere;line-height:1.32;font-weight:500;white-space:normal}
+.hoverTag .translation{color:var(--sub);margin-left:4px;font-size:11px}
+.hoverTag .add,.hoverTag .sub{padding:0;width:22px;height:22px;border:0;border-radius:50%;font-size:15px}
+.hoverTag .add{background:var(--tint);color:var(--accent)}
+.hoverTag .sub{background:var(--pink);color:var(--red)}
+.hoverTag .add:hover,.hoverTag .sub:hover{filter:brightness(.91)}
+#editMode{margin:18px 0 10px}
+#editMode button{flex:1}
+#editMode #removeMode[aria-pressed=true]{color:var(--red)}
+#trashButton{grid-column:1;justify-self:start;position:relative;padding:10px;color:var(--red);background:var(--pink);border:0;border-radius:50%}
+#trashButton svg{width:27px;height:27px}
+#trashButton span{position:absolute;left:70%;bottom:63%;font-weight:700;font-size:11px;line-height:18px;white-space:nowrap;min-width:18px;padding:0 4px;color:#fff;background:#dd354e;border-radius:20px;box-shadow:0 0 0 2px var(--page)}
+#trashButton:hover:enabled,button.destructive{background:#d63149;border-color:#d63149;color:#fff}
+button.destructive:hover:enabled{background:#bb263f;color:white}
+.toolDialog{width:min(565px,94vw);padding:0;overflow:hidden}
+.toolDialog[open]{display:flex;flex-direction:column;max-height:min(86vh,780px)}
+.toolDialog h2 svg{color:var(--accent);width:21px;height:21px}
+#trashTitle svg,.manageLine .danger{color:var(--red)}
+.toolDialog p,.toolDialog small{overflow-wrap:anywhere}
+.toolDialog .dialogActions{margin-top:17px;flex-wrap:wrap}
+.toolDialog .scrollList{min-height:45px;overflow-y:auto;overscroll-behavior:contain;margin:13px 0 0;padding-right:9px;border-block:1px solid var(--edge)}
+.toolDialog .scrollList>p{text-align:center}
+.toolDialog .scrollList>.link{display:flex;margin:8px auto}
+#tagManager,#trash{width:min(620px,94vw)}
+#tagManagerBody>small{margin-top:13px}
+.tagFind input,#mineName{flex:1;min-width:0;border-radius:20px;padding:10px 14px}
+#mineName{width:100%;flex:none}
+.tagFind button{flex:none}
+.manageLine{display:flex;align-items:center;gap:6px;padding:7px 0}
+.manageLine+.manageLine,.trashLine+.trashLine,.scrollList>.bookLine+.bookLine{border-top:1px solid var(--edge)}
+.manageLine .mineLink{flex:1;display:block;text-align:left;background:none;padding:7px 5px;border:0;overflow-wrap:anywhere}
+.manageLine .mineLink:disabled{opacity:1;color:var(--sub)}
+.manageLine small{font-variant-numeric:tabular-nums;margin:0 4px}
+.manageLine .icon{padding:6px;flex:none}
+.manageLine .icon svg{width:17px;height:17px}
+.manageLine button.danger:hover:enabled{background:var(--pink);color:var(--red)}
+#mineError:empty{display:none}
+.syncOption{padding:16px;justify-content:flex-start;align-items:flex-start;text-align:left;gap:15px;border-radius:14px;line-height:1.4;font-size:15px}
+.syncOption+.syncOption{margin-top:10px}
+.syncOption small{display:block;font-weight:400;margin-top:3px}
+.syncOption svg{color:var(--accent);width:23px;height:23px}
+#quickSync:enabled{background:var(--tint);color:var(--accent);border-color:transparent}
+.syncOption:hover:enabled,#quickSync:hover:enabled{border-color:var(--accent)}
+.checkLine,.trashLine,.bookLine{display:flex;align-items:center;gap:11px;cursor:pointer}
+.checkLine input,.trashLine input{flex:none}
+.trashLine{padding:0 5px;border-radius:4px}
+.trashLine:hover{background:var(--soft)}
+.bookLine{flex:1;min-width:0;padding:10px 0;cursor:inherit}
+.bookLine>div{min-width:0}
+.bookLine svg{margin:0 6px;color:var(--sub)}
+.bookLine img{width:48px;height:40px;border-radius:7px;object-fit:cover}
+.bookLine :is(strong,a,small){display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bookLine small{font-weight:400;margin-top:2px;font-size:12px}
+#actionConsent{margin-top:15px;font-size:13px}
+#opStatus progress{width:100%}
+#confirmAction p,#editMine p{margin-bottom:5px}
+#includeHiddenLine{margin-top:10px;color:var(--red);font-size:13px}
+@container(max-width:765px){
+  #pagination{grid-template-columns:1fr 1fr}
+  .pageLinks{grid-column:1/-1;grid-row:1}
+  #trashButton{grid-column:1;grid-row:2}
+  .jumpPage{grid-column:2;grid-row:2;justify-self:end}
+}
+@media(max-width:550px),(max-height:520px){
+  .toolDialog[open]{max-height:94vh}
+  .toolDialog .scrollList{min-height:85px}
+  .toolDialog .dialogActions button,.tagFind button{font-size:12px;padding:9px 11px}
+  .manageLine{gap:2px}.manageLine .icon{padding:5px}
+  .myField .row{gap:3px}#manageTags svg{display:none}
+}
+
+#cardTags>small{font-size:11px;padding:3px 5px 5px}
+.accessField{min-width:0;font-size:13px;font-weight:600}
+#tagUnavailable,#trashUnavailable{display:flex;justify-content:flex-start;font-size:12px;gap:5px;margin:6px 0 -3px;padding:3px 1px}
+#tagUnavailable svg,#trashUnavailable svg{width:14px;height:14px;flex:none}
+#trashUnavailable{color:var(--red)}
+#trashUnavailable:hover:enabled{background:var(--pink)}
+.cardMedia{position:relative}
+.missingTools{position:absolute;bottom:9px;left:9px;right:9px;display:flex;align-items:center;justify-content:space-between;gap:4px;pointer-events:none}
+.missingTools button{border:0;pointer-events:auto;background:var(--surface);color:var(--accent);box-shadow:0 2px 6px #0001;flex:none;gap:0;overflow:hidden;height:32px;padding:0 8px;white-space:nowrap;font-size:12px}
+.missingTools .missingTag{margin-left:auto}
+.missingTools svg{width:16px;height:16px;stroke-width:2.2}
+.missingTools button span{max-width:0;opacity:0;overflow:hidden;transition:max-width .19s ease,margin .19s,opacity .14s}
+.missingTools button:is(:hover,:focus-visible):enabled{background:var(--buttonBlue);color:white}
+.missingTools button:is(:hover,:focus-visible):enabled span{opacity:1;max-width:66px;margin:0 3px 0 5px}
+@media(prefers-reduced-motion:reduce){.missingTools button span{transition:none}}
+#workActions{display:flex;align-items:center;gap:8px;margin-top:18px}
+#workActions #pick,#workSearch{flex:1;margin:0}
+#workTrash{color:var(--red);background:var(--pink);border:0;width:38px;height:38px;padding:0}
+#workTrash:hover:enabled{color:#fff;background:#d63149}
+.workTagHead{margin:18px 0 7px}
+.workTagHead h3{margin:0}
+#workAdd{gap:4px}
+#workAdd svg{width:16px;height:16px}
+#myTags .removeWorkTag{color:var(--green);font-size:13px}
+#myTags .removeWorkTag svg{width:14px;height:14px}
+#myTags .removeWorkTag:hover:enabled{color:var(--red);background:var(--pink)}
+#workMessage:not(:empty){display:block;font-size:12px;margin:10px 0 4px;color:var(--sub)}
+#compose.single{width:min(440px,94vw);padding:21px}
+#compose.single #targetNote{font-size:13px;overflow-wrap:anywhere}
+#compose.single #editMode{margin:14px 0 10px}
+#compose.single #tagHint,#compose.single #planBox,#compose.single #addCustom,#compose.single #removeNote{display:none}
+#compose.single #knownPopup{position:relative;top:auto;margin-top:7px;box-shadow:none}
+#compose.single #known{max-height:min(160px,24vh)}
+#compose.single .dialogActions{margin-top:16px;flex-wrap:wrap}
+#compose.single #newTags button{overflow-wrap:anywhere}
+#compose.single #planError{font-size:13px}

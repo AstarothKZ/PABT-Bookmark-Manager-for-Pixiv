@@ -1,0 +1,116 @@
+#selection .actions{flex-wrap:wrap}
+#selection .actions:last-child{gap:5px}
+#assign,#history{font-size:13px;padding:9px 12px}
+#log,#compose{width:min(620px,95vw);padding:0}
+#logTitle svg,#assignTitle svg{color:var(--accent)}
+.field{display:block;font-weight:600;margin:16px 0 6px}
+.field select{display:block;width:100%;margin-top:7px;font-weight:400}
+#custom{flex:1}
+#tagInput{margin-bottom:5px}
+#newTags{display:flex;gap:6px;flex-wrap:wrap}
+#newTags:not(:empty){margin-top:12px}
+#planBox,#logStats{border-radius:12px;background:var(--input);padding:14px 16px;margin-top:16px}
+#planBox strong{color:var(--accent);font-size:16px}
+#planStats{margin-top:8px}
+#planStats,#logStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 25px;font-size:13px;color:var(--sub)}
+#planStats b,#logStats b{color:var(--text)}
+#planBox details{border-top:1px solid var(--edge);margin-top:13px;padding-top:10px}
+summary{cursor:pointer;color:var(--accent);font-weight:500}
+.example{display:grid;grid-template-columns:minmax(0,1fr) 40%;margin-top:8px;font-size:13px;overflow-wrap:anywhere;gap:2px 6px}
+.example span{grid-row:1/3;grid-column:2;align-self:center;color:var(--green)}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0;cursor:pointer}
+.consent input{flex-shrink:0;margin-top:3px}
+.dialogActions{justify-content:flex-end}
+#backupNote{display:block;margin-top:14px}
+#planError:empty{display:none}
+#logHeader{overflow-wrap:anywhere}
+#logAmount{font-variant-numeric:tabular-nums}
+#replaceNote{font-size:13px}
+#info .actions{flex-wrap:wrap}
+#history{color:var(--accent)}
+#assign{margin-left:5px}
+#selection .actions:last-child{justify-content:flex-end}
+.dialogActions,#logButtons{flex-wrap:wrap}
+#targetNote{margin:8px 0;color:var(--sub);font-size:13px}
+#hiddenNote:not(:empty){display:block;font-weight:600}
+#planTags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#planTags .pill{background:var(--surface);color:var(--text);border:1px solid var(--edge);font-size:14px;font-weight:600;white-space:normal;overflow-wrap:anywhere}
+#planStats .row,#logStats .row{align-items:baseline}
+#planStats .row b,#logStats .row b{white-space:nowrap}
+#compose,#log{overscroll-behavior:contain}
+#planRows,#issueRows{overscroll-behavior:contain;overflow:auto;max-height:180px;padding-right:4px}
+#issueList{margin-top:15px}
+#issueRows div{display:flex;justify-content:space-between;font-size:13px;gap:10px;border-bottom:1px solid var(--edge);padding:7px 0;overflow-wrap:anywhere}
+#issueRows small{flex-shrink:0}
+#logAmount{white-space:nowrap}
+#logStats{margin-bottom:16px}
+#logStats .row:only-child{grid-column:1/-1}
+#logMessage{font-size:14px}
+#logProgressLabel{font-size:15px}
+#logStatus{font-size:14px;color:var(--text);margin-top:7px;line-height:1.35}
+#logHeader{margin-bottom:20px}
+#planError{font-size:14px}
+#replaceNote{padding:9px 12px;color:var(--caution);background:var(--warn-bg);border-radius:8px}
+#custom{font-size:15px}
+#addCustom{white-space:nowrap}
+#selection .actions:last-child{gap:6px}
+#logBar{height:9px}
+#logButtons button{font-size:13px}
+.consent{font-weight:500;line-height:1.45}
+#planBox summary{font-weight:600;font-size:13px}
+#planBox .example{border-top:1px solid var(--edge);padding-top:7px}
+#planBox .example b{line-height:1.4}
+#planBox .example small{font-size:12px}
+#logButtons{justify-content:flex-start}
+
+@media(max-width:630px){
+  #planStats,#logStats{grid-template-columns:1fr}
+  #selection .actions:last-child{justify-content:flex-start}
+  #selection .actions:last-child button{margin-left:0;font-size:12px}
+  #selection .actions:last-child #clear{padding:4px}
+  #target{font-size:13px}
+  #addCustom svg{display:none}
+  #planBox{padding:12px}
+  .example{grid-template-columns:minmax(0,1fr)}
+  .example span{grid-row:3;grid-column:1}
+  #planBox strong{font-size:14px}
+}
+
+#timing{margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.timeLine{font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:3px 0}
+.timeLine>span{white-space:nowrap}
+#etaLine::before{content:"·";padding:0 9px}
+#slowRead{display:block;color:var(--caution);font-size:13px;margin:6px 0}
+#timing .requests{margin-top:13px;font-size:13px;color:var(--sub);flex-wrap:wrap;gap:3px 12px}
+.requests b{color:var(--text);margin-left:4px}
+#requestBar{height:5px;margin:6px 0}
+#requestBar::-webkit-progress-value{background:var(--green)}
+#requestBreakdown{display:block;font-size:12px}
+#planEstimate{display:block;margin:10px 0 0;color:var(--accent);font-weight:500;font-variant-numeric:tabular-nums}
+#logAmount{font-weight:600}
+@media(max-width:500px){
+  #timing .requests{font-size:12px}
+}
+
+#selection .actions{min-width:0}
+#removeNote{font-size:13px;color:var(--sub);line-height:1.45;margin:7px 0 4px}
+.removing #assignTitle svg,.removing #planBox strong,.removing #planTags .pill,.removing .example span{color:var(--red)}
+.removing #apply{background:#c03955;border-color:transparent;color:#fff}
+.removing #apply:hover:enabled{background:#a72844}
+#customBox{position:relative;min-width:0;flex:1}
+#custom{width:100%}
+#knownPopup{position:absolute;z-index:2;top:calc(100% + 5px);left:0;right:0;border:1px solid var(--edge);border-radius:14px;box-shadow:var(--shadow);background:var(--surface);overflow:hidden}
+#knownPopup:has(>#known[hidden]){display:none}
+#known{padding:5px 12px 5px 5px;max-height:min(185px,24vh);overflow-y:auto;overscroll-behavior:contain}
+.knownOption{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:9px 12px;border-radius:9px;overflow-wrap:anywhere}
+.knownOption:hover,.knownOption[aria-selected=true]{background:var(--hot)}
+#selection .actions:last-child{flex-wrap:wrap}
+
+#historyField{font-size:13px;color:var(--sub)}
+#historyPick{color:var(--text);font-size:14px;max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#historyPick option{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+@supports (appearance:base-select){
+  .field select{display:flex}
+  #historyPick{white-space:normal;overflow-wrap:anywhere;line-height:1.45;text-align:left}
+  #historyPick::picker(select){width:anchor-size(width)}
+}

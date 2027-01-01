@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en" data-boot>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>PABT - Pixiv Astaroth's Bookmarks Toolkit</title>
+  <link rel="icon" href="icon32.png">
+  <script src="startup.js"></script>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tagging.css">
+  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="features.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="release.css">
+  <link rel="stylesheet" href="docs/contact.css">
+  <script defer src="locale.js"></script>
+  <script defer src="reader.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="media.js"></script>
+  <script defer src="translations.js"></script>
+  <script defer src="search.js"></script>
+  <script defer src="writer.js"></script>
+  <script defer src="jobs.js"></script>
+  <script defer src="metrics.js"></script>
+  <script defer src="authors.js"></script>
+  <script defer src="personal.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="preferences.js"></script>
+  <script defer src="refresh.js"></script>
+  <script defer src="operations.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="tagging.js"></script>
+  <script defer src="viewer.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="novels.js"></script>
+  <script defer src="archive.js"></script>
+  <script defer src="webm.js"></script>
+  <script defer src="downloads.js"></script>
+  <script defer src="destination.js"></script>
+  <script defer src="words.js"></script>
+  <script defer src="organize.js"></script>
+  <script defer src="transfers.js"></script>
+  <script defer src="backup-file.js"></script>
+  <script defer src="snapshots.js"></script>
+  <script defer src="previews.js"></script>
+  <script defer src="dimensions.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="health.js"></script>
+  <script defer src="changes.js"></script>
+  <script defer src="portable.js"></script>
+  <script defer src="selection.js"></script>
+  <script defer src="features.js"></script>
+  <script defer src="docs/contact.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand" title="PABT - Pixiv Astaroth's Bookmarks Toolkit">
+    <img src="pabt.svg" width="44" height="44" alt="">
+    <div><strong>PABT</strong><small>Pixiv Astaroth's Bookmarks Toolkit</small></div>
+  </div>
+  <div class="panelTools">
+    <div id="panels" class="actions" hidden>
+      <button id="toggleFilters" data-icon="side" aria-controls="filters" aria-expanded="true" aria-label="Фильтры"><span class="panelCaption">Фильтры</span></button>
+      <button id="toggleTools" data-icon="tools" aria-controls="tools" aria-expanded="true" aria-label="Поиск и сортировка"><span class="panelCaption">Поиск и сортировка</span></button>
+    </div>
+    <div class="segment" id="modeSwitch" role="group" aria-label="Раздел закладок">
+      <button id="modeArt" data-icon="picture" aria-pressed="true" aria-label="Иллюстрации и манга"><span>Иллюстрации и манга</span></button>
+      <button id="modeNovels" data-icon="book" aria-pressed="false" aria-label="Новеллы"><span>Новеллы</span></button>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="sync" class="primary" data-icon="sync" disabled>Синхронизировать</button>
+    <button id="theme" class="icon" aria-label="Сменить тему"></button>
+    <button id="settings" class="icon" data-icon="gear" aria-label="Настройки" title="Настройки" aria-haspopup="dialog" aria-controls="info"></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div id="notice" class="row" hidden><div class="noticeInner"><span id="noticeText" role="status"></span><button class="link" id="noticeChanges" hidden>Изменения</button></div>
+    <button id="closeNotice" class="icon" data-icon="x" title="Закрыть сообщение" aria-label="Закрыть сообщение"></button>
+  </div>
+  <div id="healthWarning" hidden role="status"></div>
+  <section id="progressBox" hidden>
+    <div class="row"><strong id="stage"></strong><span id="amount"></span></div>
+    <progress id="progressBar" aria-label="Синхронизация"></progress>
+    <div class="row"><small id="progressNote"></small><button class="link" id="restart" hidden>Начать заново</button></div>
+  </section>
+  <section id="welcome" hidden class="panel" aria-labelledby="startTitle">
+    <div class="hero">
+      <div class="welcomeCopy">
+        <div class="connectionLine">
+          <span class="eyebrow" id="connection" role="status">Проверяем вход в Pixiv…</span>
+          <button type="button" class="icon" id="checkConnection" data-icon="sync" hidden title="Проверить вход в Pixiv" aria-label="Проверить вход в Pixiv"></button>
+        </div>
+        <h1 id="startTitle">Вся коллекция под рукой</h1>
+        <p id="startText">Сохраните список закладок в этом браузере. Находите работы по тегам, просматривайте изображения и составляйте подборки.</p>
+        <div class="startArea">
+          <div class="startLine">
+            <span id="startPhase" role="status" data-busy>Открываем коллекцию…</span>
+            <button type="button" class="primary" id="start" hidden data-icon="download">Загрузить закладки</button>
+            <button type="button" class="primary" id="switchProfile" hidden data-icon="person">Сменить аккаунт</button>
+            <span id="startAccount" translate="no" hidden></span>
+            <button type="button" class="link" id="findProfile" hidden>Определить ID</button>
+          </div>
+          <form id="openProfile" class="actions" hidden>
+            <input id="profileNumber" type="text" inputmode="numeric" pattern="[1-9][0-9]{0,19}" maxlength="20" required autocomplete="off" placeholder="ID профиля Pixiv" aria-label="ID профиля Pixiv">
+            <button class="primary" type="submit">Открыть коллекцию</button>
+          </form>
+          <div id="startupRecovery" role="status" hidden>
+            <span id="slowStart">Открытие занимает больше времени, чем обычно. Можно подождать или попробовать снова.</span>
+            <span id="failedStart" hidden>Не удалось открыть коллекцию. Попробуйте снова. Удалять расширение не нужно.</span>
+            <div class="recoveryActions">
+              <a href="" id="retryStart">Повторить запуск</a>
+              <small id="startStage" translate="no"></small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <img src="art.svg" width="390" height="250" alt="">
+    </div>
+    <div class="steps">
+      <div><i data-icon="search"></i><b>Поиск по коллекции</b><p>Ищите работы по тегам и авторам. Фильтры помогут найти закладки без ваших тегов.</p></div>
+      <div><i data-icon="tag"></i><b>Массовое редактирование</b><p>Меняйте теги и видимость у выбранных закладок или сразу у всех найденных работ.</p></div>
+      <div id="welcomeFeature"><i data-icon="download"></i><b>Скачивание работ</b><p>Сохраняйте одну работу или целую подборку в папки либо в один ZIP-архив.</p></div>
+    </div>
+  </section>
+  <div id="collection" hidden>
+    <aside class="panel" id="filters">
+      <div class="row"><h2 data-icon="tune">Фильтры</h2><button class="link" id="reset">Сбросить</button></div>
+      <div id="filterScroll">
+      <div class="stack">
+        <fieldset id="types"><legend>Тип работы</legend>
+          <label><input type="checkbox" value="0" checked>Иллюстрации</label>
+          <label><input type="checkbox" value="1" checked>Манга</label>
+          <label><input type="checkbox" value="2" checked>Анимации</label>
+          <label id="otherType"><input type="checkbox" value="3" checked>Не определён</label>
+        </fieldset>
+        <label>Генерация ИИ<select id="ai"><option value="all">Любая отметка</option><option value="yes">Только ИИ</option><option value="exclude">Исключить ИИ</option><option value="no">Без отметки (код 1)</option><option value="unknown">Не указано</option></select></label>
+        <div class="myField"><div class="row"><label for="mine">Мои теги</label>
+          <button id="manageTags" class="link" data-icon="tag" aria-haspopup="dialog" title="Управление тегами закладок">Все теги</button></div><select id="mine"><option value="all">Все закладки</option><option value="none">Без моих тегов</option><option value="some">С моими тегами</option></select></div>
+        <div id="personalBox" hidden>
+          <div class="mineSearch" data-icon="search">
+            <input id="personal" type="search" autocomplete="off" spellcheck="false" maxlength="160" placeholder="Поиск моих тегов" role="combobox" aria-label="Поиск моих тегов" aria-haspopup="grid" aria-controls="mineRows" aria-expanded="false" aria-autocomplete="list">
+          </div>
+          <div id="mineMenu" hidden>
+            <div id="mineRows" role="grid" aria-label="Личные теги закладок"></div>
+            <div id="mineNav" hidden>
+              <button type="button" class="icon" id="mineBack" data-icon="left" aria-label="Предыдущие личные теги"></button>
+              <span id="minePage" aria-live="polite"></span>
+              <button type="button" class="icon" id="mineNext" data-icon="right" aria-label="Следующие личные теги"></button>
+            </div>
+          </div>
+          <div id="mineChips"></div>
+          <div id="mineMode" class="segment" role="group" aria-label="Совпадение включённых личных тегов" hidden>
+            <button type="button" id="mineAll" aria-pressed="true" title="Нужны все включённые личные теги">Все</button>
+            <button type="button" id="mineAny" aria-pressed="false" title="Достаточно одного включённого личного тега">Любой</button>
+          </div>
+        </div>
+        <label>Видимость<select id="visibility"><option value="all">Оба раздела</option><option value="show">Публичные</option><option value="hide">Приватные</option></select></label>
+        <div class="accessField"><label>Доступность<select id="access"><option value="all">Все работы</option><option value="yes">Только доступные</option><option value="no">Только недоступные</option></select></label>
+          <button type="button" class="link" id="tagUnavailable" data-icon="tag" hidden>Тег для недоступных</button>
+          <button type="button" class="link" id="trashUnavailable" data-icon="bin" hidden>В корзину</button>
+        </div>
+        <fieldset><legend>Количество страниц</legend>
+          <div class="limits"><input type="number" id="min" placeholder="От" aria-label="Минимум страниц" min="1"><span>–</span><input type="number" id="max" placeholder="До" aria-label="Максимум страниц" min="1"></div>
+        </fieldset>
+        <fieldset id="pixelBox" hidden>
+          <legend>Ориентация и разрешение</legend>
+          <select id="orientation" aria-label="Ориентация">
+            <option value="all">Любая ориентация</option>
+            <option value="wide">Горизонтальная</option>
+            <option value="tall">Вертикальная</option>
+            <option value="square">Квадратная</option>
+            <option value="unknown">Размер неизвестен</option>
+          </select>
+          <div id="pixelLimits">
+            <div class="axis"><span>Ширина, px</span><div class="limits"><input type="number" id="widthFrom" placeholder="От" aria-label="Ширина от" min="1" step="1"><span>–</span><input type="number" id="widthTo" placeholder="До" aria-label="Ширина до" min="1" step="1"></div></div>
+            <div class="axis"><span>Высота, px</span><div class="limits"><input type="number" id="heightFrom" placeholder="От" aria-label="Высота от" min="1" step="1"><span>–</span><input type="number" id="heightTo" placeholder="До" aria-label="Высота до" min="1" step="1"></div></div>
+          </div>
+          <small id="pixelNote" role="status" hidden></small>
+          <button type="button" class="link" id="resetPixels" hidden>Сбросить размеры</button>
+        </fieldset>
+        <fieldset id="publicationBox">
+          <legend>Дата публикации</legend>
+          <button type="button" class="icon" id="clearDates" data-icon="x" title="Сбросить даты" aria-label="Сбросить даты" hidden></button>
+          <div class="dateLimits">
+            <label><span>С</span><input id="publishedFrom" type="date" aria-label="Дата публикации от" aria-describedby="dateNote"></label>
+            <label><span>По</span><input id="publishedTo" type="date" aria-label="Дата публикации до" aria-describedby="dateNote"></label>
+          </div>
+          <small id="dateNote" role="status" hidden></small>
+        </fieldset>
+        <fieldset id="ratingBox">
+          <legend>Возрастные ограничения</legend>
+          <div id="ageSlider">
+            <div class="ageRail">
+              <div id="ageBand">
+                <span class="ageHandle" id="ageLow" data-icon="left" tabindex="0" role="slider" aria-label="Нижняя граница" aria-describedby="rangeHint"></span>
+                <span class="ageHandle" id="ageHigh" data-icon="right" tabindex="0" role="slider" aria-label="Верхняя граница" aria-describedby="rangeHint"></span>
+              </div>
+              <div id="ageLabels">
+                <button type="button"><span>All-ages</span></button>
+                <button type="button"><span>R-18</span></button>
+                <button type="button"><span>R-18G</span></button>
+              </div>
+            </div>
+          </div>
+          <span id="rangeHint" hidden>Стрелки меняют границу, Shift со стрелками перемещает диапазон. Двойной щелчок по шкале сбрасывает диапазон.</span>
+          <small id="ratingNote" role="status" hidden>Обновите коллекцию, чтобы загрузить возрастные отметки Pixiv.</small>
+        </fieldset>
+      </div>
+      <div class="counts" id="catalogInfo"></div>
+      </div>
+    </aside>
+    <section class="main">
+      <div id="tools">
+      <div class="row head">
+        <div><h1>Мои закладки <span id="found"></span></h1><small id="subtitle"></small></div>
+        <div class="actions">
+          <div class="sortGroup">
+            <select id="sort" aria-label="Сортировка"><option value="new">По порядку добавления</option><option value="published">По дате публикации</option><option value="pages">По количеству страниц</option><option value="name">По названию</option><option value="random">Рандом</option></select>
+            <button type="button" class="icon" id="direction" aria-label="Изменить порядок"></button>
+          </div>
+          <div class="segment" id="size" aria-label="Размер карточек"><button data-icon="dense" data-size="small" title="Мелкие" aria-label="Мелкие" aria-pressed="false"></button><button data-icon="grid" data-size="medium" title="Средние" aria-label="Средние" aria-pressed="true"></button><button data-icon="large" data-size="large" title="Крупные" aria-label="Крупные" aria-pressed="false"></button></div>
+        </div>
+      </div>
+      <div class="searchFields">
+      <div class="searchBox">
+        <div class="search" data-icon="search">
+          <input id="query" type="search" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Поиск тегов" aria-controls="hintRows" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-haspopup="grid" aria-label="Поиск по публичным тегам и переводам">
+          <select id="match" aria-label="Совпадение тегов" title="Все теги — нужны все выбранные через плюс. Любой тег — достаточно одного. Минус всегда исключает."><option value="all">Все теги</option><option value="any">Любой тег</option></select>
+        </div>
+        <div id="suggest" hidden>
+          <div id="addWordRow" hidden></div>
+          <div id="hintRows" role="grid" aria-label="Подходящие теги"></div>
+          <div class="hintFoot">
+            <small id="hintStatus" role="status"></small>
+            <div class="actions" id="hintNav">
+              <button id="hintBack" class="icon" data-icon="left" aria-label="Предыдущие теги" title="Предыдущие теги · Page Up"></button>
+              <span id="hintPage" aria-live="polite"></span>
+              <button id="hintNext" class="icon" data-icon="right" aria-label="Следующие теги" title="Следующие теги · Page Down"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="authorBox">
+        <div class="search" data-icon="person">
+          <input id="authorQuery" type="search" autocomplete="off" spellcheck="false" maxlength="160" placeholder="Автор или ID…" aria-controls="authorList" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-haspopup="grid" aria-label="Поиск по имени или ID автора">
+        </div>
+        <div id="authorPopup" hidden>
+          <div id="authorList" role="grid" aria-label="Авторы в коллекции"></div>
+          <div id="authorNav" class="hintFoot" hidden>
+            <button id="authorBack" class="icon" data-icon="left" aria-label="Предыдущие авторы"></button>
+            <span id="authorPage" aria-live="polite"></span>
+            <button id="authorNext" class="icon" data-icon="right" aria-label="Следующие авторы"></button>
+          </div>
+        </div>
+      </div>
+        <div id="activeTags"></div>
+        <div id="popular"></div>
+      </div>
+      </div>
+      <div id="selection" class="row">
+        <div class="actions">
+          <label><input type="checkbox" id="pageCheck">Страница</label>
+          <button id="all" class="link">Выбрать все</button>
+        </div>
+        <div class="actions">
+          <div id="choice" role="group" aria-label="Выделение">
+            <button id="chosen" aria-pressed="false" disabled>Выбрано 0</button>
+            <button id="clear" class="icon" data-icon="x" title="Снять всё выделение" aria-label="Снять всё выделение" hidden></button>
+          </div>
+          <button id="history" data-icon="history" hidden>Журнал</button>
+          <button id="assign" class="primary" data-icon="tag" hidden>Редактирование тегов</button>
+          <div id="moreWrap">
+            <button type="button" class="icon" id="moreActions" data-icon="dots" aria-label="Действия с выбранными закладками" aria-expanded="false" aria-controls="moreMenu"></button>
+            <div class="flyout" id="moreMenu" hidden>
+              <small id="pickedSummary"></small>
+              <button id="savePicked" data-icon="download">Скачать выбранные</button>
+              <button id="setPublic" data-icon="globe">Сделать публичными</button>
+              <button id="setPrivate" data-icon="lock">Сделать приватными</button>
+              <button id="moveTrash" class="danger" data-icon="bin">В корзину</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="empty" class="panel" hidden><h2>Нет подходящих работ</h2><p id="emptyText">Измените фильтры или снимите условия поиска.</p><button id="resetEmpty">Сбросить фильтры</button></div>
+      <div id="gallery" data-size="medium"></div>
+      <nav id="pagination" aria-label="Страницы галереи"></nav>
+      <small id="accountBadge" hidden translate="no"><bdi id="accountNumber"></bdi></small>
+    </section>
+  </div>
+</main>
+<div id="wordBox" class="flyout" hidden><div id="wordList"></div></div>
+<dialog id="desk" class="studio" aria-labelledby="deskTitle"><div class="row"><h2 id="deskTitle"></h2><button class="icon" data-icon="x" data-close aria-label="Закрыть"></button></div><div class="deskScroll" id="deskBody"></div><small id="deskStatus" role="status"></small></dialog>
+<div id="cardTags" class="flyout" hidden aria-label="Все публичные теги работы">
+  <small id="cardTagCount"></small>
+  <div id="cardTagRows"></div>
+</div>
+<dialog id="syncChoice" class="toolDialog" aria-labelledby="syncTitle">
+  <div class="toolBody" id="syncChoiceBody">
+  <div class="row"><h2 id="syncTitle" data-icon="sync">Обновить коллекцию</h2><button class="icon" data-icon="x" data-close aria-label="Закрыть"></button></div>
+  <p id="lastSync"></p>
+  <button id="quickSync" class="syncOption" data-icon="flash"><span>Быстрое обновление<small>Новые закладки и начало обоих разделов. Остальную часть коллекции возьмём из локальной копии.</small></span></button>
+  <button id="fullSync" class="syncOption" data-icon="database"><span>Полная синхронизация<small>Загрузить оба раздела целиком. Выберите после удаления, смены приватности или исправления старых тегов на сайте.</small></span></button>
+  </div>
+</dialog>
+<dialog id="tagManager" class="toolDialog" aria-labelledby="managerTitle">
+  <div class="toolBody" id="tagManagerBody">
+  <div class="row"><h2 data-icon="tag" id="managerTitle">Теги закладок</h2><button class="icon" data-icon="x" data-close aria-label="Закрыть"></button></div>
+  <p id="tagSummary"></p>
+  <div class="actions tagFind"><input type="search" id="findMine" placeholder="Найти тег" aria-label="Поиск по личным тегам" autocomplete="off"><button id="newMine" class="primary" data-icon="plus">Новый тег</button></div>
+  <div class="scrollList" id="manageRows"></div>
+  <small>Число рядом с тегом учитывает оба раздела и корзину. Нажмите на название, чтобы найти работы в галерее.</small>
+  </div>
+</dialog>
+<dialog id="editMine" class="toolDialog" aria-labelledby="editTitle">
+  <div class="toolBody" id="editMineBody">
+  <div class="row"><h2 data-icon="tag" id="editTitle">Новый тег</h2><button class="icon" data-icon="x" data-close aria-label="Закрыть"></button></div>
+  <p id="editNote"></p>
+  <label class="field" for="mineName">Название тега</label>
+  <input id="mineName" maxlength="100" placeholder="Например, Избранное" autocomplete="off" spellcheck="false">
+  <p class="danger" role="alert" id="mineError"></p>
+  <div class="actions dialogActions"><button data-close>Отмена</button><button class="primary" id="saveMine">Создать</button></div>
+  </div>
+</dialog>
+<dialog id="trash" class="toolDialog" aria-labelledby="trashTitle">
+  <div class="toolBody" id="trashBody">
+  <div class="row"><h2 data-icon="bin" id="trashTitle">Корзина</h2><button class="icon" data-icon="x" data-close aria-label="Закрыть"></button></div>
+  <p>Работы остаются в закладках Pixiv до окончательного удаления. Корзина хранится в этом браузере без ограничения срока.</p>
+  <div class="row"><label class="checkLine"><input type="checkbox" id="trashAll">Выбрать все</label><small id="trashCount"></small></div>
+  <div class="scrollList" id="trashRows"></div>
+  <div class="actions dialogActions"><button data-icon="undo" id="returnTrash">Вернуть</button><button id="emptyTrash" class="destructive" data-icon="bin">Удалить навсегда</button></div>
+  </div>
+</dialog>
+<dialog id="confirmAction" class="toolDialog" aria-labelledby="actionTitle">
+  <div class="toolBody" id="confirmActionBody">
+  <div class="row"><h2 id="actionTitle"></h2><button class="icon" data-icon="x" data-close aria-label="Закрыть"></button></div>
+  <p id="actionNote"></p>
+  <label class="checkLine" id="includeHiddenLine"><input type="checkbox" id="includeHidden"><span id="includeHiddenText"></span></label>
+  <div id="actionRows" class="scrollList"></div>
+  <label class="checkLine" id="actionConsent"><input type="checkbox" id="actionOK"><span id="actionText"></span></label>
+  <div class="actions dialogActions"><button data-close>Отмена</button><button id="doAction" class="primary"></button></div>
+  </div>
+</dialog>
+<dialog id="opStatus" class="toolDialog" aria-labelledby="opTitle">
+  <div class="toolBody" id="opStatusBody">
+  <h2 id="opTitle"></h2>
+  <p id="opLabel" role="status"></p><progress id="opBar" aria-label="Выполнение операции"></progress>
+  <div class="actions dialogActions"><button id="stopOp">Остановить после группы</button><button id="closeOp" data-close hidden>Закрыть</button></div>
+  </div>
+</dialog>
+<dialog id="compose" aria-labelledby="assignTitle">
+  <div id="composeBody">
+  <div class="row"><h2 id="assignTitle" data-icon="tag">Добавить мои теги</h2><button class="icon" data-icon="x" data-close aria-label="Закрыть"></button></div>
+  <div class="segment" id="editMode" role="group" aria-label="Действие с тегами">
+    <button id="addMode" data-icon="plus" aria-pressed="true">Добавить</button>
+    <button id="removeMode" data-icon="minusTag" aria-pressed="false">Удалить</button>
+  </div>
+  <p id="targetNote"></p>
+  <p id="authorNote" hidden></p>
+  <label id="scopeField" class="field">Какие закладки изменить<select id="target"></select></label>
+  <small id="hiddenNote"></small>
+  <label class="field" for="custom">Теги закладок</label>
+  <div class="actions" id="tagInput"><div id="customBox"><input id="custom" role="combobox" aria-controls="known" aria-expanded="false" aria-autocomplete="list" maxlength="1100" spellcheck="false" aria-describedby="tagHint" autocomplete="off" placeholder="Новый или существующий тег"><div id="knownPopup"><div id="known" role="listbox" aria-label="Мои теги" hidden></div></div></div><button id="addCustom" data-icon="check">В список</button></div>
+  <p id="removeNote" hidden>Будут удалены только перечисленные личные теги. Сами закладки и остальные теги сохранятся.</p>
+  <small id="tagHint">Enter закрепляет тег. Пробел разделяет теги. Для составного названия используйте подчёркивание.</small>
+  <div id="newTags"></div>
+  <div id="planBox" hidden>
+    <div class="row"><strong>К изменению</strong><strong id="planTotal" aria-live="polite"></strong></div>
+    <div id="planTags"></div>
+    <div id="planStats"></div>
+    <small id="planEstimate" hidden></small>
+    <details><summary>Посмотреть список изменений</summary><div class="planScroll"><div id="planRows"></div></div><button id="morePlan" class="link">Показать ещё</button></details>
+  </div>
+  <p id="replaceNote" hidden>Журнал заполнен. Новая операция заменит самую давнюю запись. При необходимости сохраните её копию JSON заранее.</p>
+  <p id="planError" class="danger" role="alert"></p>
+  <label class="consent" id="consentRow"><input type="checkbox" id="authorize"><span id="consentText">Подтверждаю добавление этих тегов на Pixiv.</span></label>
+  <div class="actions dialogActions"><button data-close>Назад</button><button id="apply" class="primary" disabled>Применить на Pixiv</button></div>
+  </div>
+</dialog>
+<dialog id="log" aria-labelledby="logTitle">
+  <div class="toolBody" id="logBody">
+  <div class="row"><h2 id="logTitle" data-icon="history">Журнал операции</h2><button id="logClose" class="icon" data-icon="x" data-close aria-label="Закрыть"></button></div>
+  <label class="field" id="historyField" hidden>История операций<select id="historyPick" aria-label="Выберите операцию"></select></label>
+  <p id="logHeader"></p>
+  <div class="row"><strong id="logProgressLabel" title="Закладки с итоговым статусом, включая пропуски">Обработано закладок</strong><span id="logAmount"></span></div>
+  <progress id="logBar" aria-label="Обработано закладок"></progress>
+  <div id="logStatus" role="status"></div>
+  <section id="timing" aria-label="Время и запросы" hidden>
+    <div class="timeLine"><span>Прошло <span id="elapsed">00:00</span></span><span id="etaLine">Осталось <span id="eta">—</span></span></div>
+    <small id="slowRead" role="status" hidden>Ответ задерживается. Можно поставить на паузу.</small>
+    <div class="row requests"><span>Запросы к Pixiv <b id="requestDone">0</b></span><span>Осталось <b id="requestLeft">—</b></span></div>
+    <progress id="requestBar" aria-label="Выполненные запросы очереди"></progress>
+    <small id="requestBreakdown"></small>
+  </section>
+  <div id="logStats"></div>
+  <details id="issueList" hidden><summary>Посмотреть пропуски</summary><div id="issueTools" class="issueTools"></div><div class="planScroll"><div id="issueRows"></div></div></details>
+  <p id="logMessage"></p>
+  <div class="actions" id="logButtons">
+    <button id="pauseJob" data-icon="pause">Пауза</button>
+    <button id="resumeJob" class="primary" data-icon="play">Продолжить</button>
+    <button id="checkJob" title="Проверить отправленные изменения, не отправляя оставшиеся">Только сверить</button>
+    <button id="stopJob" class="danger">Остановить</button>
+    <button id="retryJob" class="primary" data-icon="sync" hidden>Повторить</button>
+    <button id="undoJob" data-icon="undo">Отменить добавления</button>
+    <button id="backup" data-icon="download">Копия JSON</button>
+  </div>
+  <small id="backupNote">Копия содержит ID и теги затронутых закладок, в том числе приватных. Храните её у себя.</small>
+  </div>
+</dialog>
+<dialog id="tagList" aria-labelledby="tagListTitle">
+  <div class="row"><h2 id="tagListTitle">Публичные теги</h2><button class="icon" data-icon="x" data-close aria-label="Закрыть"></button></div>
+  <div class="actions"><input id="tagQuery" type="search" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Поиск тегов" aria-label="Найти тег"><select id="tagSort" aria-label="Сортировка тегов"><option value="all">По частоте</option><option value="left">По остатку</option><option value="alpha">По алфавиту</option></select></div>
+  <p>Числа рассчитаны для текущей выдачи. «Без моих» показывает, сколько закладок пока без ваших тегов.</p>
+  <div class="tagLine legend"><span>Тег</span><span>Всего</span><span>Без моих</span><span>Отбор</span></div>
+  <small id="tagStatus" role="status"></small><div id="tagScroll"><div id="tagRows"></div><button id="moreTags">Ещё 100</button></div>
+</dialog>
+<dialog id="info" aria-labelledby="settingsTitle">
+  <div class="settingsTop">
+    <div class="row">
+      <h2 id="settingsTitle">Настройки</h2><small translate="no">PABT <span data-version></span></small>
+      <button class="icon" data-icon="x" data-close aria-label="Закрыть настройки"></button>
+    </div>
+    <div role="tablist" aria-label="Разделы настроек" id="settingsTabs">
+      <button type="button" role="tab" id="generalTab" aria-selected="true" aria-controls="generalPane" data-icon="tune">Общие</button>
+      <button type="button" role="tab" id="downloadTab" aria-selected="false" aria-controls="downloadPane" tabindex="-1" data-icon="download">Загрузки</button>
+      <button type="button" role="tab" id="dataTab" aria-selected="false" aria-controls="dataPane" tabindex="-1" data-icon="database">Данные</button>
+      <button type="button" role="tab" id="help" aria-selected="false" aria-controls="helpPane" tabindex="-1" data-icon="help">Справка</button>
+      <button type="button" role="tab" id="aboutTab" aria-selected="false" aria-controls="aboutPane" tabindex="-1" data-icon="about">О программе</button>
+    </div>
+  </div>
+  <section id="generalPane" role="tabpanel" aria-labelledby="generalTab">
+    <label class="languageSetting" for="language">
+      <span data-icon="globe">Язык интерфейса</span>
+      <select id="language" translate="no">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="ja">日本語</option>
+        <option value="zh">简体中文</option>
+      </select>
+    </label>
+    <div class="prefGroup">
+      <div class="searchPrefs">
+        <label for="searchStyle" class="searchChoice"><strong>Поиск тегов</strong>
+          <select id="searchStyle"><option value="exact">Точные теги</option><option value="near">Частичное совпадение</option></select>
+        </label>
+        <div id="broadTools" hidden>
+          <label class="coverSetting"><span><strong>Поиск в названии и описании</strong><small>Учитывать доступные переводы и формы слов.</small></span><input id="searchText" type="checkbox" role="switch"></label>
+          <button type="button" class="link" id="editWords" data-icon="book">Словарь синонимов</button>
+        </div>
+      </div>
+      <label class="coverSetting">
+        <span><strong>Скрывать обложки с чувствительным контентом</strong>
+          <small id="coverHint">Для R-18, R-18G и работ без возрастной отметки. Открыть отдельную работу можно в просмотре.</small>
+        </span>
+        <input id="hideCovers" type="checkbox" role="switch" checked aria-label="Скрывать обложки с чувствительным контентом" aria-describedby="coverHint">
+      </label>
+      <label class="coverSetting">
+        <span><strong>Раздел «Новеллы»</strong>
+          <small>Показывать переключатель коллекций. В новеллах доступны чтение и локальный перевод.</small>
+        </span>
+        <input id="allowNovels" type="checkbox" role="switch" checked aria-label="Раздел «Новеллы»">
+      </label>
+    </div>
+    <div class="prefGroup">
+      <label class="coverSetting">
+        <span><strong>Даты публикации</strong>
+          <small>Показывать даты на карточках, фильтр по периоду и сортировку по дате публикации.</small>
+        </span>
+        <input id="showDates" type="checkbox" role="switch" checked aria-label="Даты публикации">
+      </label>
+      <label class="coverSetting">
+        <span><strong>Ориентация и разрешение</strong><small>Фильтр по размерам в пикселях для иллюстраций, манги и анимаций.</small></span>
+        <input id="showSize" type="checkbox" role="switch" checked aria-label="Ориентация и разрешение">
+      </label>
+      <label class="coverSetting">
+        <span><strong>Скачивание работ</strong>
+          <small>Показывать кнопки в карточке и в меню выбранных работ.</small>
+        </span>
+        <input id="allowDownloads" type="checkbox" role="switch" checked aria-label="Скачивание работ">
+      </label>
+    </div>
+    <div class="prefGroup">
+      <label class="coverSetting"><span><strong>Синхронизация вкладок</strong><small>Общий выбор и обновления коллекции в окнах PABT. Если отключить, каждая вкладка запоминает свой выбор до закрытия.</small></span><input id="syncTabs" type="checkbox" role="switch" checked></label>
+      <label class="coverSetting"><span><strong>Анимации при наведении</strong><small>Показывать Ugoira на видимых обложках после короткой задержки.</small></span><input id="animateThumb" type="checkbox" role="switch" checked></label>
+      <label class="coverSetting" id="launcherSetting">
+        <span><strong>Кнопка PABT на Pixiv</strong>
+          <small>Открывать расширение со страницы закладок в новой вкладке.</small>
+        </span>
+        <input id="allowLauncher" type="checkbox" role="switch" checked aria-label="Кнопка PABT на Pixiv">
+      </label>
+      <label class="coverSetting">
+        <span><strong>ID аккаунта</strong>
+          <small>Показывать ID профиля Pixiv под навигацией по страницам.</small>
+        </span>
+        <input id="showAccount" type="checkbox" role="switch" checked aria-label="ID аккаунта">
+      </label>
+    </div>
+  </section>
+  <section id="downloadPane" role="tabpanel" aria-labelledby="downloadTab" hidden>
+    <h3>Папка для скачивания</h3>
+    <div class="pathBox" data-icon="folder"><bdi id="destination"></bdi></div>
+    <div class="actions">
+      <button hidden id="pickFolder" data-icon="folder">Выбрать папку</button>
+      <button id="resetFolder" class="link">По умолчанию</button>
+    </div>
+    <label class="saveField" for="subfolder">Подпапка</label>
+    <input id="subfolder" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Например, Pixiv/Избранное">
+    <small id="folderStatus" role="status"></small>
+    <label class="saveOption"><strong>Формат анимаций</strong>
+      <select id="animationFormat"><option value="webm">WebM</option><option value="zip">ZIP + JSON</option></select>
+    </label>
+    <label class="coverSetting">
+      <span><strong>Сохранять в один ZIP-архив</strong>
+        <small>Все работы из одной очереди попадут в общий архив с папками авторов и работ.</small></span>
+      <input id="bundleZip" type="checkbox" role="switch" aria-label="Сохранять в один ZIP-архив">
+    </label>
+    <label class="coverSetting"><span><strong>Пропускать скачанное</strong><small>Сверять ID работы и формат с историей этого раздела.</small></span><input id="skipSaved" type="checkbox" role="switch" checked></label>
+    <button id="openLedger" data-icon="history">История загрузок</button>
+  </section>
+  <section id="dataPane" role="tabpanel" aria-labelledby="dataTab" hidden>
+  <div class="row"><h3>Состояние коллекции</h3><button class="link" id="healthButton" data-icon="tune">Диагностика</button></div>
+  <small id="healthBrief" role="status"></small>
+  <div class="actions syncTools"><button id="openChanges" disabled data-icon="sync">Изменения</button><button id="openPast" disabled data-icon="history">Архив работ</button><button id="openRecords" data-icon="book" hidden>Архив журнала</button></div>
+  <h3>Резервная копия коллекции</h3>
+  <p>Копия содержит приватные данные. Откройте JSON или PABT для просмотра или выберите, что перенести. Файлы работ и незавершённые очереди в копию не входят.</p>
+  <details id="exportOptions"><summary>Состав копии</summary>
+    <div>
+      <label><input type="checkbox" value="catalog" checked>Коллекция и архив работ</label>
+      <label><input type="checkbox" value="labels" checked>Пустые личные теги</label>
+      <label><input type="checkbox" value="selection" checked>Выбранные работы</label>
+      <label><input type="checkbox" value="trash" checked>Корзина</label>
+      <label><input type="checkbox" value="words" checked>Словарь синонимов</label>
+      <label><input type="checkbox" value="translations" checked>Переводы тегов</label>
+      <label><input type="checkbox" value="downloads" checked>История загрузок</label>
+      <label><input type="checkbox" value="history" checked>Журнал тегов · только чтение</label>
+      <label><input type="checkbox" value="settings" checked>Настройки</label>
+    </div>
+  </details>
+  <div class="actions"><button id="exportCatalog" data-icon="download">Сохранить копию</button><button id="readCatalog" data-icon="folder">Открыть копию</button><input id="catalogFile" type="file" accept=".json,.pabt,application/json" hidden></div>
+  <small id="backupStatus" role="status"></small>
+  <h3>Кэш превью</h3>
+  <label class="coverSetting"><span><strong>Хранить превью в браузере</strong><small>До 128 МБ на раздел, включая приватные обложки и миниатюры анимаций.</small></span><input id="keepThumbs" type="checkbox" role="switch" checked></label>
+  <div class="row"><small id="cacheInfo"></small><button id="clearThumbs">Очистить кэш</button></div>
+  <div class="actions"><button id="legacyZip" class="danger" hidden>Очистить старые временные ZIP</button></div>
+  <h3>Локальная база</h3>
+  <p id="dbInfo"></p>
+  <div class="actions"><button id="chooseProfile" data-icon="person" disabled>Сменить аккаунт</button></div>
+  <p>В профиле браузера хранятся метаданные обоих разделов, включая приватные закладки, и журнал операций. Изображения могут оставаться в обычном кеше браузера. Каждый аккаунт хранится отдельно.</p>
+  <p>В отчёт входят только счётчики и статус синхронизации, без ID, адресов, имён и текстов тегов.</p>
+  <div class="actions"><button id="report" data-icon="download" disabled>Отчёт JSON</button>
+  <button id="erase" class="danger" disabled>Удалить локальную копию</button></div>
+  </section>
+  <section id="helpPane" role="tabpanel" aria-labelledby="help" tabindex="0" hidden>
+    <input id="helpSearch" type="search" placeholder="Поиск по справке" aria-label="Поиск по справке" autocomplete="off" maxlength="100">
+    <div class="helpTools"><small id="helpCount" role="status"></small><button class="link" id="helpExpand"></button></div>
+    <div id="helpTopics"></div>
+    <p id="helpNone" hidden>Попробуйте другое слово или очистите поиск.</p>
+  </section>
+  <section id="aboutPane" role="tabpanel" aria-labelledby="aboutTab" hidden>
+    <div class="aboutBrand" translate="no">
+      <img src="pabt.svg" width="56" height="56" alt="">
+      <div><h3>PABT <small data-version></small></h3><span>Pixiv Astaroth's Bookmarks Toolkit</span></div>
+    </div>
+    <p>Бесплатное расширение для поиска, сортировки и редактирования закладок Pixiv. Независимый проект, не связанный с Pixiv.</p>
+    <div class="aboutDocs">
+      <a href="docs/en.html#guide" data-doc="guide" target="_blank" rel="noopener noreferrer" data-icon="book">Руководство пользователя</a>
+      <a href="docs/en.html#privacy" data-doc="privacy" target="_blank" rel="noopener noreferrer" data-icon="lock">Политика конфиденциальности</a>
+      <a href="docs/en.html#license" data-doc="license" target="_blank" rel="noopener noreferrer" data-icon="pages">Лицензионное соглашение</a>
+      <a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv" target="_blank" rel="noopener noreferrer" data-icon="external">Проект на GitHub</a>
+    </div>
+    <p>Бесплатно для личного некоммерческого использования. Условия изменения и распространения указаны в лицензии.</p>
+    <div class="aboutAuthor">
+      <strong translate="no">© 2026 Ilya Korobeynikov</strong>
+      <button type="button" class="copyEmail" title="Скопировать адрес электронной почты" translate="no">korobeynikia@gmail.com</button>
+    </div>
+  </section>
+</dialog>
+<dialog id="downloadDialog" class="toolDialog" aria-labelledby="downloadTitle">
+  <div class="toolBody" id="downloadDialogBody">
+  <div class="row"><h2 id="downloadTitle" data-icon="download">Скачивание работ</h2><button class="icon" id="closeDownloads" data-icon="x" data-close aria-label="Закрыть"></button></div>
+  <div class="pathBox" data-icon="folder"><div><small>Папка сохранения</small><bdi id="downloadNote"></bdi></div></div>
+  <label class="checkLine" id="includeOtherLine" hidden><input type="checkbox" id="includeOther"><span id="includeOtherText"></span></label>
+  <label class="checkLine" id="skipLine"><input id="skipThis" type="checkbox"><span id="skipText"></span></label>
+  <div class="scrollList" id="downloadPaths"></div>
+  <progress id="downloadBar" hidden></progress>
+  <small id="downloadStatus" role="status" aria-live="polite"></small>
+  <div class="actions dialogActions">
+    <button id="cancelDownload">Отмена</button>
+    <button id="startDownload" class="primary" data-icon="download">Скачать</button>
+  </div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="artTitle">
+  <div class="viewerTop row"><strong id="position"></strong><div class="actions"><button id="backWork" data-icon="left" class="icon" aria-label="Предыдущая работа"></button><button id="nextWork" data-icon="right" class="icon" aria-label="Следующая работа"></button><button data-icon="x" class="icon" data-close aria-label="Закрыть просмотр"></button></div></div>
+  <div class="viewerBody">
+    <div class="visual"><div id="frame"></div><span id="loadText" role="status" aria-live="polite"></span>
+      <div id="pageTools"><button id="backPage" data-icon="left" class="icon" aria-label="Предыдущая страница"></button><span id="pageNum"></span><button id="nextPage" data-icon="right" class="icon" aria-label="Следующая страница"></button></div>
+    </div>
+    <div class="detail" tabindex="0">
+      <h2 id="artTitle"></h2><p id="author"></p><div id="workPublished" hidden></div><div id="traits"></div><div id="rememberedWork" hidden></div>
+      <div id="workActions">
+        <button id="pick" class="primary" data-icon="check">Выбрать</button>
+        <button id="workSearch" data-icon="search" hidden>Поиск</button>
+        <button id="workTrash" class="icon" data-icon="bin" aria-label="Переместить эту закладку в корзину" title="В корзину"></button>
+      </div>
+      <section id="translatorPane" hidden>
+        <div class="row"><label for="autoTranslate">Автоперевод</label><input id="autoTranslate" type="checkbox" role="switch"></div>
+        <div class="translationLangs">
+          <select id="translateSource" aria-label="Язык оригинала"><option value="auto">Авто</option></select>
+          <span aria-hidden="true">→</span>
+          <select id="translateTarget" aria-label="Язык перевода"></select>
+        </div>
+        <small id="translationStatus" role="status"></small>
+        <button id="translateOnce" class="link" data-icon="globe">Перевести</button>
+      </section>
+      <button id="full" data-icon="large">Оригинал</button><button id="play" data-icon="play">Воспроизвести</button>
+      <h3>Публичные теги</h3><div id="artTags"></div>
+      <div class="row workTagHead"><h3>Мои теги</h3><button class="link" data-icon="plus" id="workAdd">Добавить</button></div>
+      <div id="myTags"></div><small id="workMessage" role="status"></small>
+      <div class="workFoot">
+        <div><p id="ids"></p><a id="openSite" data-icon="external" target="_blank" rel="noopener noreferrer">Открыть на Pixiv</a></div>
+        <button id="saveWork" class="icon" data-icon="download" title="Скачать" aria-label="Скачать"></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+</body></html>

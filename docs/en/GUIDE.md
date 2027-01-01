@@ -1,16 +1,26 @@
 # User guide
 
-**PABT — Bookmark Manager for Pixiv** · 1.0.0  
+**PABT — Bookmark Manager for Pixiv** · Firefox · 1.0.0
+
 © 2026 Ilya Korobeynikov · `korobeynikia@gmail.com` · [GitHub](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv)
 
 PABT helps you find a work among thousands of Pixiv bookmarks, organize a collection by tag and pick up interrupted edits. You can search the saved list offline. Syncing, viewing originals and submitting changes require access to Pixiv.
 
-## Install from a ZIP file
+## Installation for Firefox
 
-1. Read the [license agreement](LICENSE.md) and [privacy policy](PRIVACY.md) before first use. Extract the ZIP to a permanent folder.
-2. Open **edge://extensions**, **chrome://extensions** or **opera://extensions**. Enable developer mode and choose **Load unpacked**. Button labels vary by browser.
-3. Select the folder that contains **manifest.json**. Keep it in place after installation.
-4. Sign in to Pixiv in the same browser profile. Click the extension icon to open PABT. English is the default. Change it in **Settings → General → Interface language**.
+Read the [license](LICENSE.md) and [privacy policy](PRIVACY.md) before first use.
+
+1. Extract the [Firefox branch ZIP](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/archive/refs/heads/firefox.zip).
+2. In Firefox 142 or newer, open `about:debugging#/runtime/this-firefox`.
+3. Select **Load Temporary Add-on**, then open `firefox/manifest.json`.
+4. Sign in to Pixiv in a regular tab outside a container, open PABT from Extensions, check your Pixiv ID and select **Load bookmarks**. Load novels separately.
+
+> Restarting Firefox removes temporary installations. Back up your collection before changing installations.
+
+For Edge, Chrome or Opera, follow the [Chromium installation guide](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv#installation).
+
+
+Read the [license](LICENSE.md) and [privacy policy](PRIVACY.md) before first use.
 
 ## Load your collection
 
@@ -35,7 +45,7 @@ Open **History**. If the connection dropped after submission, verify the results
 
 Click a cover. Use **← →** to switch works, **↑ ↓** to turn pages and **Esc** to close the viewer. Local novel translation depends on your browser and language pair.
 
-Choose the folder and format in **Settings → Downloads**. Save original images, novels as TXT, and animations as WebM or ZIP with JSON. Enable a single ZIP to bundle multiple works. To resume, open download history. If you deleted a file and need it again, turn off the option to skip previous downloads.
+Select a subfolder under Downloads in Firefox. When saving works for the first time, allow download management. Save original images, novels as TXT, and animations as WebM or ZIP with JSON. Enable a single ZIP to bundle multiple works. To resume, open download history. If you deleted a file and need it again, turn off the option to skip previous downloads.
 
 ## Back up and update
 
@@ -43,6 +53,6 @@ In each collection, open **Settings → Data → Save backup**. PABT saves up to
 
 Use **Data → Open backup** to preview a backup. A full list can be restored to an empty collection. Restoration leaves Pixiv unchanged. The restored list is read-only until a full sync. Imported history cannot resume a task.
 
-Before updating, complete or pause tasks, back up each collection and close PABT tabs. Replace the extension files in the original folder and reload PABT on the browser's extensions page. Keep the same browser profile and extension ID. Uninstalling can erase local data.
+Back up each collection and finish or pause tasks. Reload a temporary installation from the same directory in `about:debugging`. For signed builds, use `about:addons`. Removing the extension can erase local records.
 
 Find more instructions under **Settings → Help**. When requesting support, include the PABT version, browser and steps that led to the problem. Leave your collection backup out of the message.
