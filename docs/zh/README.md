@@ -10,18 +10,20 @@
 </p>
 <p align="center">离线搜索数千条 Pixiv 收藏，跨页批量编辑标签，随时继续中断的任务。</p>
 <p align="center">
-  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">下载 PABT 1.0.0（ZIP）</a></b> ·
+  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">Edge / Chrome / Opera (ZIP)</a></b> ·
+  <a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/blob/firefox/docs/zh/README.md#安装">Firefox 临时安装</a> ·
   <a href="#安装">安装</a> ·
   <a href="#主要功能">主要功能</a> ·
   <a href="#界面截图">界面截图</a> ·
-  <a href="#文档">文档</a>
+  <a href="#文档">文档</a> ·
+  <a href="../../SOURCE.md">源代码</a>
 </p>
 
 ## 安装
 
 PABT 适用于桌面版 **Microsoft Edge、Google Chrome 和 Opera**，可供个人非商业用途免费使用。使用前请阅读[许可协议](LICENSE.md)和[隐私政策](PRIVACY.md)。
 
-1. 下载 **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)**，解压到准备长期保留的文件夹。GitHub 自动生成的 **Source code** 压缩包包含文档和截图。
+1. 下载 **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)**，解压到固定文件夹。v1.0.0 的 **Source code** 压缩包仅含文档和截图。
 2. 在浏览器地址栏输入 `edge://extensions`、`chrome://extensions` 或 `opera://extensions`。
 3. 开启 **开发者模式**，点击 **加载已解压的扩展程序**，选择包含 `manifest.json` 的文件夹。
 4. 在同一浏览器个人资料中登录 Pixiv。打开 PABT，核对个人资料 ID 后点击 **Load bookmarks**（加载收藏）。小说需点击书本图标单独加载。

@@ -1,0 +1,15 @@
+button.copyEmail{
+  display:inline;position:relative;font:inherit;color:var(--accent);line-height:inherit;
+  background:none;border:0;border-radius:4px;padding:0;cursor:pointer;overflow-wrap:anywhere
+}
+button.copyEmail::after{
+  content:"";display:inline-block;width:.58em;height:.69em;margin-inline:.6em .12em;
+  border:1.4px solid currentColor;border-radius:2px;box-shadow:-.15em -.15em 0 -1px var(--surface),-.15em -.15em 0 currentColor
+}
+button.copyEmail:hover{text-decoration:underline;text-underline-offset:.18em}
+button.copyEmail:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button.copyEmail [role=status]:not(:empty){
+  position:absolute;bottom:calc(100% + 6px);right:0;z-index:2;white-space:nowrap;pointer-events:none;
+  background:var(--text);color:var(--surface);font-size:13px;font-weight:600;padding:5px 10px;border-radius:7px
+}
+@media print{button.copyEmail::after,button.copyEmail [role=status]{display:none}}

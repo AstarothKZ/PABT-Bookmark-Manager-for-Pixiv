@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Ilya Korobeynikov">
+<title>PABT 1.0.0 — Documents</title>
+<link rel="icon" href="../icon32.png">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="contact.css">
+<script defer src="contact.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap">
+<div class="brand"><img src="../pabt.svg" width="48" height="48" alt=""><div><h1>PABT <span class="version">1.0.0</span></h1><small lang="en">Pixiv Astaroth's Bookmarks Toolkit</small></div></div>
+<nav class="languages" aria-label="Language">
+<a href="en.html" lang="en" hreflang="en" aria-current="page">English</a>
+<a href="ru.html" lang="ru" hreflang="ru">Русский</a>
+<a href="ja.html" lang="ja" hreflang="ja">日本語</a>
+<a href="zh.html" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+</nav></div></header>
+<div class="wrap layout">
+<aside><nav aria-label="Documents">
+<a class="item" href="#guide"><span aria-hidden="true">01</span>User guide</a>
+<a class="item" href="#privacy"><span aria-hidden="true">02</span>Privacy policy</a>
+<a class="item" href="#license"><span aria-hidden="true">03</span>End user license agreement</a>
+</nav><small>© 2026 Ilya Korobeynikov<br><button type="button" class="copyEmail" title="Copy email address" translate="no">korobeynikia@gmail.com</button><br><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv" target="_blank" rel="noopener noreferrer">GitHub ↗</a></small></aside>
+<main>
+<article id="guide" aria-labelledby="heading-0">
+<div class="number">PABT 1.0.0 · 01 / 03</div>
+<h2 id="heading-0">User guide</h2>
+<p>PABT helps you find a work among thousands of Pixiv bookmarks, organize a collection by tag and pick up interrupted edits. You can search the saved list offline. Syncing, viewing originals and submitting changes require access to Pixiv.</p>
+<h3>Install from a ZIP file</h3>
+<ol>
+  <li>Read the <a href="#license">license agreement</a> and <a href="#privacy">privacy policy</a> before first use. Extract the ZIP to a permanent folder.</li>
+  <li>Open <strong>edge://extensions</strong>, <strong>chrome://extensions</strong> or <strong>opera://extensions</strong>. Enable developer mode and choose <strong>Load unpacked</strong>. Button labels vary by browser.</li>
+  <li>Select the folder that contains <strong>manifest.json</strong>. Keep it in place after installation.</li>
+  <li>Sign in to Pixiv in the same browser profile. Click the extension icon to open PABT. English is the default. Change it in <strong>Settings → General → Interface language</strong>.</li>
+</ol>
+<h3>Load your collection</h3>
+<p>Check the profile ID and select <strong>Load bookmarks</strong>. Artwork and manga share one collection. Load novels separately. Each collection includes public and private bookmarks. Keep the PABT tab open and stay signed in to the same Pixiv account while a task runs.</p>
+<p>Use <strong>Quick refresh</strong> to find new bookmarks. Run a <strong>Full sync</strong> after editing tags or removing older bookmarks on Pixiv. Compare the results under <strong>Settings → Data → Changes</strong>.</p>
+<h3>Organize a large collection</h3>
+<ol>
+  <li>Filter for bookmarks without personal tags. Use <strong>+</strong> to include a work tag and <strong>−</strong> to exclude another. Narrow the results by creator, date or dimensions.</li>
+  <li>Select a few works. Your selection survives filter changes. Check for selected works hidden by filters or on other pages.</li>
+  <li>Open the tag editor and enter a tag such as <strong>night_sky</strong>. Spaces separate tags. Each bookmark can have up to ten.</li>
+  <li>Review the list before confirming. Confirmation sends the changes to Pixiv. Renaming a bookmark tag globally affects the whole collection, including private bookmarks and items in the local trash.</li>
+</ol>
+<h3>Recover after an interruption</h3>
+<p>Open <strong>History</strong>. If the connection dropped after submission, verify the results first. A batch that was already sent can finish after you pause. <strong>Resume</strong> processes the remaining queue. Stopping a queue keeps completed changes.</p>
+<blockquote>You can undo verified tag additions and removals if the bookmark data is unchanged. Global renames, visibility changes and permanent removals cannot be undone. Moving a bookmark to the trash hides it in PABT. Permanent removal deletes the bookmark and its personal tags on Pixiv.</blockquote>
+<h3>View and save works</h3>
+<p>Click a cover. Use <strong>← →</strong> to switch works, <strong>↑ ↓</strong> to turn pages and <strong>Esc</strong> to close the viewer. Local novel translation depends on your browser and language pair.</p>
+<p>Choose the folder and format in <strong>Settings → Downloads</strong>. Save original images, novels as TXT, and animations as WebM or ZIP with JSON. Enable a single ZIP to bundle multiple works. To resume, open download history. If you deleted a file and need it again, turn off the option to skip previous downloads.</p>
+<h3>Back up and update</h3>
+<p>In each collection, open <strong>Settings → Data → Save backup</strong>. PABT saves up to 300 MiB as JSON and automatically uses a <strong>.pabt</strong> file for larger backups. Keep backups private. They exclude original media, pending queues and folder permissions.</p>
+<p>Use <strong>Data → Open backup</strong> to preview a backup. A full list can be restored to an empty collection. Restoration leaves Pixiv unchanged. The restored list is read-only until a full sync. Imported history cannot resume a task.</p>
+<p>Before updating, complete or pause tasks, back up each collection and close PABT tabs. Replace the extension files in the original folder and reload PABT on the browser's extensions page. Keep the same browser profile and extension ID. Uninstalling can erase local data.</p>
+<p>Find more instructions under <strong>Settings → Help</strong>. When requesting support, include the PABT version, browser and steps that led to the problem. Leave your collection backup out of the message.</p>
+<footer class="byline"><span>© 2026 Ilya Korobeynikov</span><a href="#top">Back to top ↑</a></footer>
+</article>
+<article id="privacy" aria-labelledby="heading-1">
+<div class="number">PABT 1.0.0 · 02 / 03</div>
+<h2 id="heading-1">Privacy policy</h2>
+<p>This policy covers PABT 1.0.0. The developer is Ilya Korobeynikov, Russia. For privacy or support questions, contact <button type="button" class="copyEmail" title="Copy email address" translate="no">korobeynikia@gmail.com</button>.</p>
+<h3>Data in your browser</h3>
+<p>PABT saves account, work and bookmark IDs, titles, creator details, image links, tags and visibility settings in your browser profile. This includes private bookmarks. The extension uses these records to search, sort and compare your collection across updates.</p>
+<p>To resume tasks and preserve context, PABT stores preferences, selections, dictionaries, tag translations, change and download history, local trash and queues. Download records can include paths. The browser may keep a reference to a folder you choose. The preview cache can hold private covers and animation thumbnails, up to 128 MB per collection.</p>
+<p>PABT does not ask for your Pixiv password or send your collection, usage statistics or automatic reports to the developer. This version includes no third-party advertising or analytics modules.</p>
+<h3>Network requests</h3>
+<ul>
+  <li><strong>Pixiv.</strong> PABT uses your current browser session at www.pixiv.net to identify your profile, sync, open works and submit edits. Requests may include IDs, tags, visibility choices and technical request data. Online suggestions and tag translations send the relevant search fragment or tag to Pixiv.</li>
+  <li><strong>Images.</strong> PABT requests covers, avatars and original media from i.pximg.net. The extension sets the Referer header to the Pixiv site address for its own requests to this host. Network services receive connection details such as your IP address.</li>
+  <li><strong>Unavailable works.</strong> Clicking the magnifying glass sends the word “pixiv” and the work ID to your browser's search provider. Filtering the local list does not trigger this search.</li>
+  <li><strong>Novels.</strong> If translation is enabled, your browser's built-in translator processes the text. The browser may download a language model.</li>
+</ul>
+<h3>Files and support</h3>
+<p>Downloaded works, backups, exported logs and diagnostic reports remain where you save them. Backups and logs may contain private information. Review any file before sharing it. Please keep passwords, cookies, session tokens and collection backups out of support messages.</p>
+<p>If you email the developer, email services including Gmail process your address, message and attachments. The developer uses this information to respond and investigate the issue. Processing may take place outside your country. Correspondence is kept until the issue is resolved and longer only where there is a lawful reason. To request access, correction or deletion of support correspondence, contact <button type="button" class="copyEmail" title="Copy email address" translate="no">korobeynikia@gmail.com</button>.</p>
+<h3>Retention and deletion</h3>
+<blockquote>Signing out of Pixiv leaves your local copy in place. Anyone with access to the same browser profile may see private bookmarks. Use a separate profile on a shared device.</blockquote>
+<p>In <strong>Settings → Data</strong>, disable preview storage, clear the cache or choose <strong>Delete local copy</strong> for the current collection. Repeat for other collections and accounts as needed. Erasing a local copy leaves Pixiv unchanged. Extension preferences may remain until you clear extension data or uninstall PABT. Clear the browser's ordinary cache and delete files on disk separately.</p>
+<h3>Changes to this policy</h3>
+<p>If data handling changes, the corresponding release will include an updated policy. This policy does not grant consent to future processing for advertising.</p>
+<footer class="byline"><span>© 2026 Ilya Korobeynikov</span><a href="#top">Back to top ↑</a></footer>
+</article>
+<article id="license" aria-labelledby="heading-2">
+<div class="number">PABT 1.0.0 · 03 / 03</div>
+<h2 id="heading-2">End user license agreement</h2>
+<p>PABT — Bookmark Manager for Pixiv, version 1.0.0. The rights holder and licensor is Ilya Korobeynikov, Russia. Contact <button type="button" class="copyEmail" title="Copy email address" translate="no">korobeynikia@gmail.com</button>.</p>
+<h3>1. Acceptance</h3>
+<p>Read this agreement before first use. The first time you open the PABT panel, you accept these terms. If you disagree, do not run the extension and remove your copies from your devices.</p>
+<h3>2. Permitted use</h3>
+<p>The rights holder grants you a free, non-exclusive, worldwide license for personal, non-commercial use of this version for the duration of the exclusive rights. You may download, install, store and run unmodified copies on your devices, make personal backups and use the extension to manage your own bookmarks.</p>
+<p>You may share a link to the official release and identify the program by name in reviews. This license does not transfer ownership of the program.</p>
+<h3>3. Restrictions</h3>
+<p>The following activities require separate written permission from the rights holder.</p>
+<ul>
+  <li>Modifying the program's code or assets, or creating or distributing derivative versions.</li>
+  <li>Republishing or distributing copies of the program or its parts, including through mirrors, repositories, extension stores or bundles.</li>
+  <li>Selling, sublicensing or using the program commercially, or including it in paid products or services.</li>
+  <li>Removing authorship notices or claiming the program as your own work.</li>
+</ul>
+<p>These restrictions apply only to the extent allowed by law. They do not limit rights that cannot be waived by agreement. Changing interface settings, personal tags, dictionaries or other user data does not count as modifying the program.</p>
+<h3>4. Free core program</h3>
+<p>The core program will remain free. The author may separately offer optional paid features, voluntary ways to support the project or versions with advertising in the future. This license creates no payment obligation and does not constitute consent to advertising or related data processing. Additional offers will have separate terms.</p>
+<h3>5. Pixiv and third-party works</h3>
+<p>PABT is an independent project with no affiliation to Pixiv. This license covers the program only. It grants no rights to artwork, text or other third-party materials. Respect Pixiv's terms, creators' rights and applicable law.</p>
+<h3>6. Availability and liability</h3>
+<p>Features depend on your browser, Pixiv and network access. The rights holder cannot guarantee uninterrupted operation, preservation of local data or compatibility with future changes to Pixiv. Back up your collection and review the scope of each edit before submitting. Some changes on Pixiv are irreversible.</p>
+<p>The program is provided “as is” to the extent permitted by law. This agreement preserves mandatory warranties and any liability that cannot legally be limited.</p>
+<h3>7. Ending use</h3>
+<p>You may stop using the program at any time by removing it and its copies. This does not undo changes submitted to Pixiv. Downloaded works and your own data are separate from the software license. Contact the rights holder to request permission for other uses.</p>
+<footer class="byline"><span>© 2026 Ilya Korobeynikov</span><a href="#top">Back to top ↑</a></footer>
+</article>
+</main></div>
+</body>
+</html>

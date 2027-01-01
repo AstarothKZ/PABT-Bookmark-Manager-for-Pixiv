@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Ilya Korobeynikov">
+<title>PABT 1.0.0 — ドキュメント</title>
+<link rel="icon" href="../icon32.png">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="contact.css">
+<script defer src="contact.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap">
+<div class="brand"><img src="../pabt.svg" width="48" height="48" alt=""><div><h1>PABT <span class="version">1.0.0</span></h1><small lang="en">Pixiv Astaroth's Bookmarks Toolkit</small></div></div>
+<nav class="languages" aria-label="言語">
+<a href="en.html" lang="en" hreflang="en">English</a>
+<a href="ru.html" lang="ru" hreflang="ru">Русский</a>
+<a href="ja.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<a href="zh.html" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+</nav></div></header>
+<div class="wrap layout">
+<aside><nav aria-label="ドキュメント">
+<a class="item" href="#guide"><span aria-hidden="true">01</span>使い方ガイド</a>
+<a class="item" href="#privacy"><span aria-hidden="true">02</span>プライバシーポリシー</a>
+<a class="item" href="#license"><span aria-hidden="true">03</span>使用許諾契約</a>
+</nav><small>© 2026 Ilya Korobeynikov<br><button type="button" class="copyEmail" title="メールアドレスをコピー" translate="no">korobeynikia@gmail.com</button><br><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv" target="_blank" rel="noopener noreferrer">GitHub ↗</a></small></aside>
+<main>
+<article id="guide" aria-labelledby="heading-0">
+<div class="number">PABT 1.0.0 · 01 / 03</div>
+<h2 id="heading-0">使い方ガイド</h2>
+<p>PABT を使うと、数千件のブックマークから作品を探し、タグで整理し、中断した編集を再開できます。読み込み済みの一覧はオフラインでも検索できます。同期、原寸画像の表示、変更の送信には Pixiv への接続が必要です。</p>
+<h3>ZIP ファイルからインストールする</h3>
+<ol>
+  <li>初回起動前に<a href="#license">使用許諾契約</a>と<a href="#privacy">プライバシーポリシー</a>をお読みください。ZIP を常用するフォルダーに展開します。</li>
+  <li><strong>edge://extensions</strong>、<strong>chrome://extensions</strong> または <strong>opera://extensions</strong> を開きます。開発者モードを有効にし、展開済みの拡張機能を読み込むボタンを押します。ボタン名はブラウザーによって異なります。</li>
+  <li><strong>manifest.json</strong> があるフォルダーを選びます。インストール後は移動しないでください。</li>
+  <li>同じブラウザープロファイルで Pixiv にログインし、拡張機能のアイコンから PABT を開きます。初期言語は英語です。<strong>Settings → General → Interface language</strong> で日本語に変更できます。</li>
+</ol>
+<h3>コレクションを読み込む</h3>
+<p>プロフィール ID を確認し、<strong>ブックマークを読み込む</strong> を押します。イラストとマンガは同じコレクションに保存されます。小説は別に読み込みます。どちらにも公開・非公開のブックマークが含まれます。処理中は PABT のタブを開いたままにし、Pixiv アカウントを切り替えないでください。</p>
+<p>新しいブックマークを探すときは <strong>差分更新</strong> を使います。Pixiv で以前のブックマークを削除したりタグを編集したりした場合は <strong>全件同期</strong> を実行します。<strong>設定 → データ → 変更点</strong> で更新前後を比較できます。</p>
+<h3>大量のブックマークを整理する</h3>
+<ol>
+  <li>自分のタグが付いていないブックマークに絞り込みます。<strong>+</strong> で作品タグを追加し、<strong>−</strong> で除外します。作者、日付、画像サイズでも絞り込めます。</li>
+  <li>作品を数件選びます。条件を変更しても選択は残ります。ほかのページや絞り込みで見えなくなった作品も確認してください。</li>
+  <li>タグ編集を開き、<strong>night_sky</strong> などのタグを入力します。スペースはタグの区切りです。ブックマークごとに 10 個まで付けられます。</li>
+  <li>変更一覧を確認してから確定します。確定すると変更が Pixiv に送信されます。タグ名の一括変更は非公開作品やローカルのごみ箱も含め、コレクション全体に反映されます。</li>
+</ol>
+<h3>中断した場合</h3>
+<p><strong>履歴</strong> を開きます。送信直後に通信が切れた場合は、まず送信結果を確認してください。一時停止後も送信済みの処理は完了することがあります。<strong>再開</strong> すると残りの処理が進みます。停止しても完了済みの変更は残ります。</p>
+<blockquote>結果を確認済みのタグ追加・削除は、その後ブックマークの内容が変わっていなければ取り消せます。タグ名の一括変更、公開範囲の変更、完全削除は取り消せません。ごみ箱に移すと PABT 上で非表示になります。完全削除すると Pixiv のブックマークと自分のタグが削除されます。</blockquote>
+<h3>閲覧とダウンロード</h3>
+<p>表紙をクリックします。<strong>← →</strong> で作品を切り替え、<strong>↑ ↓</strong> でページをめくり、<strong>Esc</strong> で閉じます。小説のローカル翻訳は、ブラウザーと言語の組み合わせによって利用できない場合があります。</p>
+<p><strong>設定 → ダウンロード</strong> で保存先と形式を指定します。原寸画像、小説の TXT、アニメーションの WebM または JSON 付き ZIP を保存できます。複数の作品を一つの ZIP にまとめることもできます。再開するにはダウンロード履歴を開きます。削除したファイルを再取得するときは、ダウンロード済みの作品をスキップする設定をオフにします。</p>
+<h3>バックアップと更新</h3>
+<p>コレクションごとに <strong>設定 → データ → バックアップを保存</strong> を選びます。300 MiB 以下は JSON、それより大きい場合は自動的に <strong>.pabt</strong> 形式になります。ファイルは安全に保管してください。作品本体、未完了のキュー、フォルダーへのアクセス許可は含まれません。</p>
+<p><strong>データ → バックアップを開く</strong> で内容を確認できます。一覧全体を復元できるのは空のコレクションです。復元しても Pixiv のブックマークは変わりません。復元後は全件同期するまで読み取り専用です。取り込んだ履歴からは処理を再開できません。</p>
+<p>更新前に処理を完了または一時停止し、バックアップを保存して PABT のタブを閉じます。元のフォルダーのファイルを更新し、ブラウザーの拡張機能ページで再読み込みします。同じプロファイルと拡張機能 ID を維持してください。アンインストールするとローカルデータが消えることがあります。</p>
+<p>詳しい操作は <strong>設定 → ヘルプ</strong> をご覧ください。お問い合わせの際は、PABT のバージョン、ブラウザー、問題が発生した手順をお知らせください。コレクションのバックアップは添付しないでください。</p>
+<footer class="byline"><span>© 2026 Ilya Korobeynikov</span><a href="#top">先頭に戻る ↑</a></footer>
+</article>
+<article id="privacy" aria-labelledby="heading-1">
+<div class="number">PABT 1.0.0 · 02 / 03</div>
+<h2 id="heading-1">プライバシーポリシー</h2>
+<p>本ポリシーは PABT 1.0.0 に適用されます。開発者は Ilya Korobeynikov（ロシア）です。プライバシーやサポートに関する連絡先は <button type="button" class="copyEmail" title="メールアドレスをコピー" translate="no">korobeynikia@gmail.com</button> です。</p>
+<h3>ブラウザー内のデータ</h3>
+<p>PABT は、アカウント・作品・ブックマークの ID、タイトル、作者情報、画像リンク、タグ、公開範囲をブラウザーのプロファイルに保存します。非公開ブックマークも含まれます。検索、並べ替え、更新前後の比較に使用します。</p>
+<p>作業を再開し、以前の状態を参照できるように、設定、選択内容、辞書、タグの翻訳、変更履歴、ダウンロード履歴、ローカルのごみ箱、処理キューを保存します。保存先のパスが履歴に含まれる場合があります。ブラウザーは選択したフォルダーへの参照を保持することがあります。プレビューキャッシュには、コレクションごとに最大 128 MB の非公開作品の表紙やアニメーションのサムネイルなどが含まれる場合があります。</p>
+<p>PABT は Pixiv のパスワードの入力を求めません。コレクションや利用統計を開発者に送信したり、自動で報告を送ったりしません。このバージョンに第三者の広告・分析モジュールは含まれていません。</p>
+<h3>ネットワーク通信</h3>
+<ul>
+  <li><strong>Pixiv。</strong> プロフィールの確認、同期、作品の閲覧、編集の反映には www.pixiv.net の既存のログインセッションを使います。操作に応じて ID、タグ、公開範囲、通信に必要な情報を送信します。オンライン候補やタグ翻訳には、入力した語句の一部またはタグを Pixiv に送信します。</li>
+  <li><strong>画像。</strong> 表紙、プロフィール画像、原寸画像などを i.pximg.net から取得します。拡張機能からこのホストへのリクエストでは Referer に Pixiv のアドレスを設定します。接続先には IP アドレスなどの通信情報が伝わります。</li>
+  <li><strong>閲覧できない作品。</strong> 虫眼鏡を押すと、ブラウザーの検索サービスに「pixiv」と作品 ID が送られます。保存済み一覧の絞り込みではこの検索は実行されません。</li>
+  <li><strong>小説。</strong> 翻訳を有効にするとブラウザー内蔵の翻訳機能が本文を処理します。ブラウザーが言語モデルをダウンロードする場合があります。</li>
+</ul>
+<h3>ファイルとお問い合わせ</h3>
+<p>ダウンロードした作品、バックアップ、書き出した履歴や診断レポートは指定した保存先に残ります。バックアップや履歴に非公開の情報が含まれる場合があります。共有前に内容を確認し、パスワード、Cookie、セッショントークン、コレクションのバックアップは送らないでください。</p>
+<p>開発者にメールを送ると、Gmail を含むメールサービスが送信者アドレス、本文、添付ファイルを処理します。開発者は回答と問題の調査に利用します。お住まいの国外で処理される場合があります。やり取りは問題の解決まで保管し、それ以降は法的根拠がある場合に限り保管します。メールに含まれる個人情報の開示、訂正、削除のご依頼は <button type="button" class="copyEmail" title="メールアドレスをコピー" translate="no">korobeynikia@gmail.com</button> までお送りください。</p>
+<h3>保存期間と削除</h3>
+<blockquote>Pixiv からログアウトしてもローカルデータは残ります。同じブラウザープロファイルを使える人は非公開ブックマークを閲覧できる場合があります。共有端末では別のプロファイルをお使いください。</blockquote>
+<p><strong>設定 → データ</strong> でプレビューの保存を無効にしたり、キャッシュを削除したりできます。<strong>ローカルデータを削除</strong> は現在のコレクションに適用されます。必要に応じてほかのコレクションやアカウントでも繰り返してください。Pixiv 上の内容は変わりません。設定は拡張機能のデータ消去またはアンインストールまで残る場合があります。ブラウザーの通常のキャッシュやディスク上のファイルは別途削除してください。</p>
+<h3>ポリシーの変更</h3>
+<p>データの取扱いが変わる場合は、該当バージョンに更新版を添付します。本ポリシーは将来の広告目的のデータ処理への同意を意味しません。</p>
+<footer class="byline"><span>© 2026 Ilya Korobeynikov</span><a href="#top">先頭に戻る ↑</a></footer>
+</article>
+<article id="license" aria-labelledby="heading-2">
+<div class="number">PABT 1.0.0 · 03 / 03</div>
+<h2 id="heading-2">使用許諾契約</h2>
+<p>対象は PABT — Bookmark Manager for Pixiv バージョン 1.0.0 です。権利者および許諾者は Ilya Korobeynikov（ロシア）です。連絡先は <button type="button" class="copyEmail" title="メールアドレスをコピー" translate="no">korobeynikia@gmail.com</button> です。</p>
+<h3>1. 同意</h3>
+<p>初回起動前に本契約をお読みください。初めて PABT のパネルを開いた時点で本契約に同意したものとします。同意しない場合は起動せず、端末から本プログラムの複製物を削除してください。</p>
+<h3>2. 許諾範囲</h3>
+<p>権利者は、排他的権利の存続期間中、世界全域で本バージョンを個人の非営利目的で使用する無償かつ非独占的な権利を許諾します。利用者は改変していない複製物を自分の端末にダウンロード、インストール、保存して実行し、個人用のバックアップを作成し、自分のブックマークを管理できます。</p>
+<p>公式配布ページへのリンクを共有し、レビューでプログラム名に言及できます。本契約によってプログラムの権利が譲渡されることはありません。</p>
+<h3>3. 制限</h3>
+<p>次の行為には権利者の別途の書面による許可が必要です。</p>
+<ul>
+  <li>コードや素材の改変、派生版の作成または配布。</li>
+  <li>ミラー、リポジトリ、拡張機能ストア、同梱配布などを通じたプログラムの全部または一部の再掲載または再配布。</li>
+  <li>販売、再許諾、商用利用、有料製品やサービスへの組み込み。</li>
+  <li>著作者表示の削除、または自身の作品と偽る行為。</li>
+</ul>
+<p>制限は法令で認められる範囲でのみ適用されます。契約で排除できない権利は維持されます。画面設定、自分のタグ、辞書などの利用者データの変更はプログラムの改変に該当しません。</p>
+<h3>4. 無料の基本機能</h3>
+<p>基本プログラムは今後も無料です。将来、作者が追加の有料機能、任意の寄付や広告付きのバージョンを別途提供する場合があります。本契約は支払義務を生じさせず、広告や広告目的のデータ処理への同意を意味しません。追加の提供条件は別途提示します。</p>
+<h3>5. Pixiv と第三者の作品</h3>
+<p>PABT は Pixiv とは関係のない独立したプロジェクトです。本契約は本プログラムのみに適用され、第三者の作品、文章、その他の素材に関する権利を付与しません。Pixiv の規約、作者の権利、適用法令を尊重してください。</p>
+<h3>6. 動作と責任</h3>
+<p>機能の利用可否はブラウザー、Pixiv、通信環境に依存します。権利者は継続的な動作、ローカルデータの保持、将来のサイト変更への対応を保証しません。バックアップを作成し、送信前に変更範囲を確認してください。Pixiv での一部の操作は取り消せません。</p>
+<p>法令の許す範囲で現状のまま提供します。法律上排除できない保証や制限できない責任は本契約によって排除または制限されません。</p>
+<h3>7. 利用の終了</h3>
+<p>利用者はプログラムとその複製物を削除して、いつでも利用を終了できます。Pixiv に送信済みの変更は元に戻りません。ダウンロードした作品と利用者のデータは本ライセンスの対象外です。ほかの用途については権利者にお問い合わせください。</p>
+<footer class="byline"><span>© 2026 Ilya Korobeynikov</span><a href="#top">先頭に戻る ↑</a></footer>
+</article>
+</main></div>
+</body>
+</html>

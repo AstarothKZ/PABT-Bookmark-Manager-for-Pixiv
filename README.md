@@ -10,18 +10,20 @@
 </p>
 <p align="center">Search thousands of Pixiv bookmarks offline, edit tags across pages and resume interrupted batches.</p>
 <p align="center">
-  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">Download PABT 1.0.0 (ZIP)</a></b> ·
+  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">Edge / Chrome / Opera (ZIP)</a></b> ·
+  <a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/blob/firefox/README.md#installation">Firefox preview</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#features">Features</a> ·
   <a href="#screenshots">Screenshots</a> ·
-  <a href="#documentation">Documentation</a>
+  <a href="#documentation">Documentation</a> ·
+  <a href="SOURCE.md">Source files</a>
 </p>
 
 ## Installation
 
 Desktop extension for **Microsoft Edge, Google Chrome and Opera**. Free for personal, non-commercial use under the [license](docs/en/LICENSE.md). See the [privacy policy](docs/en/PRIVACY.md) for how PABT handles your data.
 
-1. Download **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)** and extract it to a permanent folder. GitHub’s **Source code** archives contain the documentation and screenshots.
+1. Download **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)** and extract it to a permanent folder. The **Source code** archives for v1.0.0 contain only documentation and screenshots.
 2. Open `edge://extensions`, `chrome://extensions` or `opera://extensions` in the address bar.
 3. Enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`.
 4. Sign in to Pixiv in the same browser profile. Open PABT, check your profile ID and choose **Load bookmarks**. Use the book icon to load novels separately.

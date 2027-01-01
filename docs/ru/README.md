@@ -10,18 +10,20 @@
 </p>
 <p align="center">Ищите среди тысяч закладок Pixiv без подключения к сети, меняйте теги сразу на нескольких страницах и продолжайте прерванные операции.</p>
 <p align="center">
-  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">Скачать PABT 1.0.0 (ZIP)</a></b> ·
+  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">Edge / Chrome / Opera (ZIP)</a></b> ·
+  <a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/blob/firefox/docs/ru/README.md#установка">Firefox для проверки</a> ·
   <a href="#установка">Установка</a> ·
   <a href="#возможности">Возможности</a> ·
   <a href="#скриншоты">Скриншоты</a> ·
-  <a href="#документация">Документация</a>
+  <a href="#документация">Документация</a> ·
+  <a href="../../SOURCE.md">Исходники</a>
 </p>
 
 ## Установка
 
 Расширение для настольных версий **Microsoft Edge, Google Chrome и Opera**. Программа бесплатна для личного некоммерческого использования. Перед установкой ознакомьтесь с [лицензией](LICENSE.md) и [политикой конфиденциальности](PRIVACY.md).
 
-1. Скачайте **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)** и распакуйте в постоянную папку. В архивах **Source code** на GitHub лежат документация и скриншоты.
+1. Скачайте **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)** и распакуйте в постоянную папку. Автоматические архивы **Source code** для v1.0.0 содержат только документацию и скриншоты.
 2. Введите в адресной строке браузера `edge://extensions`, `chrome://extensions` или `opera://extensions`.
 3. Включите **Режим разработчика**, нажмите **Загрузить распакованное расширение** и выберите папку с файлом `manifest.json`.
 4. Войдите в Pixiv в том же профиле браузера. Откройте PABT, сверьте ID профиля и нажмите **Load bookmarks** («Загрузить закладки»). Новеллы загружаются отдельно через значок книги.

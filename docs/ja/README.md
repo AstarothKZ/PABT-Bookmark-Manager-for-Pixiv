@@ -10,18 +10,20 @@
 </p>
 <p align="center">何千件ものブックマークをオフラインで検索。複数ページのタグをまとめて編集し、中断した作業を再開できます。</p>
 <p align="center">
-  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">PABT 1.0.0 をダウンロード（ZIP）</a></b> ·
+  <b><a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip">Edge / Chrome / Opera (ZIP)</a></b> ·
+  <a href="https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/blob/firefox/docs/ja/README.md#インストール">Firefox の一時インストール</a> ·
   <a href="#インストール">インストール</a> ·
   <a href="#主な機能">主な機能</a> ·
   <a href="#スクリーンショット">スクリーンショット</a> ·
-  <a href="#ドキュメント">ドキュメント</a>
+  <a href="#ドキュメント">ドキュメント</a> ·
+  <a href="../../SOURCE.md">ソースコード</a>
 </p>
 
 ## インストール
 
 PABT はデスクトップ版の **Microsoft Edge、Google Chrome、Opera** で使える拡張機能です。個人の非営利目的で無料で利用できます。ご利用前に[使用許諾契約](LICENSE.md)と[プライバシーポリシー](PRIVACY.md)をご確認ください。
 
-1. **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)** をダウンロードし、今後も使うフォルダーに展開します。GitHub が自動生成する **Source code** アーカイブに入っているのはドキュメントと画像です。
+1. **[PABT-1.0.0-release.zip](https://github.com/AstarothKZ/PABT-Bookmark-Manager-for-Pixiv/releases/download/v1.0.0/PABT-1.0.0-release.zip)** をダウンロードし、常用するフォルダーに展開します。v1.0.0 の **Source code** にはドキュメントと画像だけが含まれます。
 2. お使いのブラウザーのアドレスバーに `edge://extensions`、`chrome://extensions`、`opera://extensions` のいずれかを入力します。
 3. **開発者モード** を有効にし、展開済みの拡張機能を読み込むボタンを押します。`manifest.json` が入っているフォルダーを選びます。
 4. 同じブラウザープロファイルで Pixiv にログインします。PABT を開き、プロフィール ID を確認して **Load bookmarks**（ブックマークを読み込む）を押します。小説は本のアイコンから別途読み込みます。

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 172" width="172" height="172">
+  <title>PABT</title>
+  <defs>
+    <linearGradient id="tail" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#0087eb"/>
+      <stop offset="1" stop-color="#009aff"/>
+    </linearGradient>
+    <linearGradient id="mask" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#00b6ff"/>
+      <stop offset="1" stop-color="#00cefa"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#tail)" d="M42 93H130V169L86 146 42 169Z"/>
+  <path fill="#0096fa" d="M19 75 30 3 70 41H102L142 3 153 75 137 98 86 129 35 98Z"/>
+  <path fill="url(#mask)" d="M19 75 70 41H102L153 75 136 97 86 129 36 97Z"/>
+  <path fill="#fff" d="M19 75 37 63 69 85Q73 88 86 129L61 116 34 98Z M153 75 135 63 103 85Q99 88 86 129L111 116 138 98Z"/>
+  <path fill="#093f8b" d="M49 87Q64 87 68 100C55 100 54 99 49 87Z M123 87Q108 87 104 100C117 100 118 99 123 87Z"/>
+</svg>
